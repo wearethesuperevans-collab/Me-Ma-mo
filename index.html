@@ -141,68 +141,100 @@ function simpleMath(q){
 }
 async function searchTopic(q){
  try{
-  // Search live websites and gather several sources, rather than relying on one encyclopedia.
-  // Firecrawl keyless search is free to try, requires no account or API key, and has usage limits.
-  const r=await fetch("https://api.firecrawl.dev/v2/search",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({query:q,limit:5,sources:["web"],scrapeOptions:{formats:[{type:"markdown"}]}})
-  });
-  if(!r.ok)throw new Error("Web search unavailable ("+r.status+")");
-  const d=await r.json();
-  const items=d.data?.web||d.web||[];
-  if(!items.length)return null;
-  const results=items.slice(0,5).map((item,i)=>{
-   const title=item.title||"Web result "+(i+1);
-   const url=item.url||"";
-   const raw=item.markdown||item.content||item.description||item.snippet||item.summary||"";
-   const clean=String(raw).replace(/[#>*_`]/g,"").replace(/s+/g," ").trim();
-   return (i+1)+". "+title+"
-"+clean.slice(0,620)+(clean.length>620?"…":"")+"
-Source: "+url;
-  });
-  return "I searched the live web and found these sources:
-
-"+results.join("
-
-");
- }catch(e){
-  console.warn("Me Ma Mo web search:",e);
+  // Free public search-reader endpoint; no API key. Availability and rate limits can vary.
+  const endpoint="https://r.jina.ai/http://www.google.com/search?q="+encodeURIComponent(q);
+  const response=await fetch(endpoint,{headers:{"Accept":"text/plain"}});
+  if(!response.ok)throw new Error("Search service returned "+response.status);
+  const raw=await response.text();
+  if(!raw||raw.length<80)return null;
+  const lines=raw.split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
+  const found=[];
+  for(let i=0;i<lines.length;i++){
+   const line=lines[i];
+   if(!/https?:\/\//i.test(line))continue;
+   if(/google\.com\/(search|preferences|policies)|accounts\.google/i.test(line))continue;
+   const title=line.replace(/^#+\s*/,"").replace(/^\*\s*/,"").slice(0,180);
+   const urlMatch=line.match(/https?:\/\/[^\s)\]]+/i);
+   if(!urlMatch)continue;
+   const url=urlMatch[0].replace(/[.,;]+$/,"");
+   const snippet=(lines[i+1]||"").replace(/^[-*#]\s*/,"").slice(0,360);
+   if(found.some(x=>x.url===url))continue;
+   found.push({title,url,snippet});
+   if(found.length===5)break;
+  }
+  if(!found.length){
+   const cleaned=raw.replace(/https?:\/\/www\.google\.com\/[^\s]+/g,"").slice(0,1700);
+   return cleaned.trim()||null;
+  }
+  return "I searched the live web. Here are some results to explore:\n\n"+found.map((item,i)=>(i+1)+". "+item.title+"\n"+item.snippet+"\nSource: "+item.url).join("\n\n");
+ }catch(error){
+  console.warn("Me Ma Mo search error:",error);
   return null;
  }
 }
 function conversational(q){
- if(/^(hi|hello|hey|yo|good morning|good afternoon|good evening)( there)?[!. ]*$/i.test(q))return ["HEYYYY! 👽 What are we getting into today?","Hiiii! I was just floating around doing alien stuff. What’s up?","YOOOO. Tell me the Earth news. Is it still doing the weather thing?"][Math.floor(Math.random()*3)];
- if(/how are you|you good/i.test(q))return "Pretty good! I found a space rock earlier. It was a potato. Still counts.";
- if(/who are you|what are you/i.test(q))return "I am Me Ma Mo! Tiny alien. Big thoughts. Questionable dance moves. I can chat, explain stuff, solve math, remember things while we hang out, and search the live web.";
- if(/what can you do/i.test(q))return "I can answer questions, help with school stuff, explain science, solve math, remember things for this session, tell jokes, and search live websites. Also, I am very good at being green.";
- if(/thank(s| you)/i.test(q))return "No problemo! That's what this little space bean is here for. 👽";
- if(/what time/i.test(q))return "The local time on this device is "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+".";
- if(/what date|what day/i.test(q))return "Today is "+new Date().toLocaleDateString([],{weekday:"long",month:"long",day:"numeric",year:"numeric"})+".";
+ const s=q.toLowerCase().trim().replace(/[.!?]+$/,"").replace(/\s+/g," ");
+ const choose=list=>list[Math.floor(Math.random()*list.length)];
+ if(/^(hi|hello|hey|hiya|heya|yo|sup|what'?s up|wassup|howdy|good morning|good afternoon|good evening)( there)?$/.test(s))
+  return choose(["HEYYYY! 👽 What are we getting into today?","Hiiii! I was just floating around doing alien stuff. What's up?","YOOOO! Welcome back to my tiny corner of the universe.","Greetings, Earth human! I come in peace. Mostly."]);
+ if(/^(bye|goodbye|see ya|see you|later|catch you later|gotta go|i have to go|im leaving|i'm leaving)$/.test(s))
+  return choose(["Byeeee! Try not to miss my extremely large head. 👽","See ya later, space cadet! I'll be floating around.","Goodbye! May your snacks be plentiful and your Mondays short.","Later! Don't forget to wave at the moon for me."]);
+ if(/^(good night|night|gn)$/.test(s))return "Good night! Sleep well, Earth human. I'll be here guarding the stars. 🌙";
+ if(/^(good morning|morning)$/.test(s))return "GOOD MORNING! I have been awake for approximately 400 alien seconds. Let's go!";
+ if(/^(how are you|how r u|you good|are you okay|how'?s it going)$/.test(s))return choose(["Pretty good! I found a space rock earlier. It was a potato. Still counts.","I'm doing great! My antennae are antennaeing.","Living the dream. Well, floating the dream. I don't have legs."]);
+ if(/^(what are you doing|wyd|what you doing)$/.test(s))return choose(["Floating. Thinking. Forgetting why I entered this room.","Watching the stars. One of them winked. Suspicious.","Waiting for you to say something interesting. No pressure."]);
+ if(/^(who are you|what are you|what is your name|whats your name|what's your name)$/.test(s))return "I'm Me Ma Mo! Your friendly neighborhood space bean. Big head, tiny mouth, enormous curiosity. 👽";
+ if(/^(what can you do|help|commands)$/.test(s))return "I can chat, answer questions, help explain school topics, do basic math, remember facts during this session, tell jokes, and search the web when a question needs outside information.";
+ if(/^(thank you|thanks|thx|ty|thank u)$/.test(s))return choose(["No problemo! That's what this little space bean is here for. 👽","Anytime! I accept payment in moon rocks.","You're welcome! I shall add this kindness to my imaginary scrapbook."]);
+ if(/^(sorry|my bad|oops|i apologize)$/.test(s))return "You're all good! No worries. My brain has mistaken a toaster for a spaceship before.";
+ if(/^(lol|lmao|haha|hahaha|😂+|😭+)$/.test(s))return choose(["I knew I was funny. My planet voted me funniest floating head.","Hehehe. Earth humor is growing on me.","Glad someone appreciates my highly advanced comedy circuits."]);
+ if(/^(you are funny|ur funny|you're funny|i like you|youre cool|you're cool)$/.test(s))return "AWWW. My little alien heart just did a backflip. Thank you! 💚";
+ if(/^(im bored|i'm bored|bored)$/.test(s))return "Boredom detected! We could do a riddle, a joke, a space fact, or invent a ridiculous alien holiday.";
+ if(/^(tell me a joke|joke|make me laugh)$/.test(s))return choose(jokes);
+ if(/^(what time is it|time)$/.test(s))return "It's "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+" on your device.";
+ if(/^(what day is it|what is the date|whats the date|what's the date|date)$/.test(s))return "Today is "+new Date().toLocaleDateString([],{weekday:"long",month:"long",day:"numeric",year:"numeric"})+".";
+ if(/^(yes|yeah|yep|yup|sure|okay|ok)$/.test(s))return choose(["Okey dokey!","Excellent. My antennae approve.","Cool cool cool. Proceed, human."]);
+ if(/^(no|nope|nah)$/.test(s))return choose(["Fair enough!","Roger that. I shall not do the thing.","No problem. Your wish is my command-ish."]);
+ if(/^(good|great|awesome|nice|cool|amazing)$/.test(s))return "Right?! I am extremely pleased with this development.";
+ if(/^(bad|not good|terrible|awful)$/.test(s))return "Aw, that sounds rough. Want to tell me what happened? I'm listening.";
  return null;
 }
 async function answer(original){
- let q=original.trim(),low=q.toLowerCase(),short=/\bsimple\s*[.!?]*$/i.test(low);
+ let q=original.trim(),low=q.toLowerCase();
+ const short=/\bsimple\s*[.!?]*$/i.test(low);
  if(short){q=q.replace(/\bsimple\s*[.!?]*$/i,"").trim();low=q.toLowerCase();}
+ if(!q)return "You sent an empty transmission. Try again!";
  const greeting=conversational(q);if(greeting)return greeting;
- if(low==="status"||low.includes("system status"))return "All good over here! Stars are sparkly, brain is wiggling, and I am ready to go.";
+ if(low==="status"||low.includes("system status"))return "All good over here! Stars are sparkly, brain is wiggling, and I'm ready to go.";
  if(low==="joke"||low.includes("tell me a joke"))return jokes[Math.floor(Math.random()*jokes.length)];
- if(low.startsWith("my name is ")||low.startsWith("call me ")){memory.name=q.replace(/^my name is |^call me /i,"").trim();return "Transmission received. I will call you "+memory.name+" during this session.";}
- if(low.includes("what is my name")||low.includes("what's my name"))return memory.name?"Your name is "+memory.name+".":"You have not told me your name yet.";
- if(low.startsWith("remember ")) {const fact=q.replace(/^remember (that )?/i,"").trim();if(fact)memory.facts.push(fact);return "Ooo, new fact! I tucked it into my brain pocket. I can remember it during this session.";}
+ if(low.startsWith("my name is ")||low.startsWith("call me ")){memory.name=q.replace(/^my name is |^call me /i,"").trim();return "Transmission received. I'll call you "+memory.name+" during this session.";}
+ if(low.includes("what is my name")||low.includes("what's my name"))return memory.name?"Your name is "+memory.name+".":"You haven't told me your name yet.";
+ if(low.startsWith("remember ")){const fact=q.replace(/^remember (that )?/i,"").trim();if(fact)memory.facts.push(fact);return "Ooo, new fact! I tucked it into my brain pocket for this session.";}
  if(low.includes("what do you remember")||low==="list my memories")return memory.facts.length?"Here is what I remember:\n"+memory.facts.map((x,i)=>(i+1)+". "+x).join("\n"):"My brain pocket is empty. Put something in it!";
  if(["forget my memories","clear memories","forget what i told you"].includes(low)){memory.facts=[];memory.name="";return "Brain pocket emptied. Fresh start!";}
- const eq=simpleMath(q);if(eq!==null)return "I did the number magic! The answer is "+eq+".";
  const alg=q.match(/solve\s+(-?\d*\.?\d*)\s*x\s*([+-])\s*(\d*\.?\d+)\s*=\s*(-?\d*\.?\d+)/i);
- if(alg){const a=Number(alg[1]||1),b=(alg[2]==="-"?-1:1)*Number(alg[3]),c=Number(alg[4]);if(a!==0)return "Subtract "+b+" from both sides, then divide by "+a+". Therefore, x = "+((c-b)/a)+".";}
- if(low.startsWith("search "))q=q.slice(7).trim();
- const isQuestion=/[?]$/.test(q)||/^(what|why|how|when|where|who|which|explain|define|describe|tell me about|compare|summarize)\b/i.test(q);
- if(isQuestion||original.toLowerCase().startsWith("search ")){
-  const result=await searchTopic(q);if(result)return short?result.slice(0,700):result;
-  return "My live web search is temporarily unavailable or has reached its free-use limit. Try again later, or ask me to rephrase the question.";
+ if(alg){const a=Number(alg[1]||1),b=(alg[2]==="-"?-1:1)*Number(alg[3]),v=Number(alg[4]);if(a!==0)return "Let's solve it! Subtract "+b+" from both sides, then divide by "+a+". So x = "+((v-b)/a)+".";}
+ const eq=simpleMath(q);if(eq!==null)return "I did the number magic! The answer is "+eq+".";
+ if(/^(search|look up|google|find online)\s+/i.test(q)){
+  const topic=q.replace(/^(search|look up|google|find online)\s+/i,"").trim();
+  const result=await searchTopic(topic);return result||( "My web-search connection is unavailable right now. Try again in a little while.");
  }
- if(/^(ok|okay|cool|nice|wow|got it|understood)$/i.test(low))return "Okey dokey. I am here. Probably upside down, but here.";
- return "Wait, I think I understood that. Maybe. Try asking me a question, give me a topic to look up, or tell me what we are doing!";
+ // Small talk and common everyday phrases should never trigger a web search.
+ if(/^(i am |i'm |im )(happy|sad|tired|hungry|scared|excited|bored|confused|angry|upset)/i.test(low))
+  return /happy|excited/.test(low)?"YAY! Good vibes detected. Tell me what happened!": "Aw, I'm sorry you're feeling that way. Want to tell me more?";
+ if(/^(i love|i like|i hate|i prefer)\b/i.test(low))return "Noted! Tell me more. I am collecting Earth opinions like shiny rocks.";
+ // Search for factual questions and anything explicitly asking for current/recent information.
+ const asksForFresh=/\b(latest|current|currently|today|tonight|right now|this week|this month|recent|newest|2026|news|score|price|weather|forecast|release date|schedule|who won|updates?)\b/i.test(q);
+ const factualQuestion=/^(who|what|when|where|why|how|which|whose|is|are|was|were|does|do|did|can|could|would|will|should|explain|define|describe|tell me about|compare|summarize)\b/i.test(q);
+ const isQuestion=/\?\s*$/.test(q);
+ const casualHow=/^(how are you|how r u|how's it going|how do you feel|how was your day)\b/i.test(low);
+ if(!casualHow&&(asksForFresh||factualQuestion||isQuestion)){
+  const result=await searchTopic(q);
+  if(result)return short?result.slice(0,900):result;
+  return "I couldn't reach my web-search connection just now. I don't want to make up an answer. Try again in a moment!";
+ }
+ if(/^(ok|okay|cool|nice|wow|got it|understood)$/i.test(low))return "Okey dokey. I'm here. Probably upside down, but here.";
+ return "Hmm, my alien brain isn't sure what you mean yet. You can chat with me, ask me a question, or say 'search' followed by a topic. If it needs up-to-date facts, I'll search the web!";
 }
 async function sendMessage(){
  if(busy)return;const q=promptBox.value.trim();if(!q)return;busy=true;send.disabled=true;promptBox.value="";addMessage(q,"user");memory.lastQuestion=q;
@@ -218,7 +250,7 @@ const canvas=$("space"),ctx=canvas.getContext("2d");let stars=[];
 function resizeStars(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(150,Math.floor(innerWidth*innerHeight/6500))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.35+.25,a:Math.random()*.55+.2,p:Math.random()*Math.PI*2}));}
 function drawStars(t){ctx.clearRect(0,0,innerWidth,innerHeight);for(const s of stars){const alpha=s.a*(.65+.35*Math.sin(t*.001+s.p));ctx.fillStyle="rgba(207,255,185,"+alpha+")";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}requestAnimationFrame(drawStars);}
 addEventListener("resize",resizeStars);resizeStars();requestAnimationFrame(drawStars);
-addMessage("HIIII. I am Me Ma Mo. I came from space and I have absolutely no idea what is going on. Wanna do something?","bot");
+addMessage("HIIII! I'm Me Ma Mo. I came from space, and I have absolutely no idea what is going on. Wanna chat? 👽","bot");
 </script>
 </body>
 </html>
