@@ -174,35 +174,35 @@ function setAlienMood(mood){
 function detectMood(text){
  // Normalize casual texting so "u", "ur", "idk", etc. are understood.
  const s=text.toLowerCase().replace(/[’]/g,"'")
-  .replace(/\\bu\\s*r\\b/g,"you are")
-  .replace(/\\bu're\\b/g,"you're")
-  .replace(/\\b(u|ya)\\b/g,"you")
-  .replace(/\\bur\\b/g,"you're")
-  .replace(/\\byour\\b/g,"your")
-  .replace(/\\b(im|ive|id|ill|dont|doesnt|didnt|cant|couldnt|wouldnt|shouldnt|isnt|arent|wasnt|werent|wont|havent|hasnt|hadnt)\\b/g,w=>({im:"i'm",ive:"i've",id:"i'd",ill:"i'll",dont:"don't",doesnt:"doesn't",didnt:"didn't",cant:"can't",couldnt:"couldn't",wouldnt:"wouldn't",shouldnt:"shouldn't",isnt:"isn't",arent:"aren't",wasnt:"wasn't",werent:"weren't",wont:"won't",havent:"haven't",hasnt:"hasn't",hadnt:"hadn't"})[w])
-  .replace(/\\bidk\\b/g,"i don't know").replace(/\\bikr\\b/g,"i know right")
-  .replace(/\\b(tbh)\\b/g,"to be honest").replace(/\\b(ngl)\\b/g,"not gonna lie")
-  .replace(/\\b(fr|istg)\\b/g,"for real").replace(/\\brn\\b/g,"right now")
-  .replace(/\\b(omg)\\b/g,"oh my gosh").replace(/\\b(lol|lmao|lmfao)\\b/g,"laughing")
-  .replace(/\\b(smh)\\b/g,"shaking my head").replace(/\\b(wyd)\\b/g,"what are you doing")
-  .replace(/\\bwym\\b/g,"what do you mean").replace(/\\bimo\\b/g,"in my opinion")
-  .replace(/\\bbtw\\b/g,"by the way").replace(/\\bbrb\\b/g,"be right back")
-  .replace(/\\bty(sm)?\\b/g,"thank you").replace(/\\b(?:pls|plz)\\b/g,"please")
-  .replace(/[^a-z0-9'!?\\s]/g," ").replace(/\\s+/g," ").trim();
+  .replace(/\bu\s*r\b/g,"you are")
+  .replace(/\bu're\b/g,"you're")
+  .replace(/\b(u|ya)\b/g,"you")
+  .replace(/\bur\b/g,"you're")
+  .replace(/\byour\b/g,"your")
+  .replace(/\b(im|ive|id|ill|dont|doesnt|didnt|cant|couldnt|wouldnt|shouldnt|isnt|arent|wasnt|werent|wont|havent|hasnt|hadnt)\b/g,w=>({im:"i'm",ive:"i've",id:"i'd",ill:"i'll",dont:"don't",doesnt:"doesn't",didnt:"didn't",cant:"can't",couldnt:"couldn't",wouldnt:"wouldn't",shouldnt:"shouldn't",isnt:"isn't",arent:"aren't",wasnt:"wasn't",werent:"weren't",wont:"won't",havent:"haven't",hasnt:"hasn't",hadnt:"hadn't"})[w])
+  .replace(/\bidk\b/g,"i don't know").replace(/\bikr\b/g,"i know right")
+  .replace(/\b(tbh)\b/g,"to be honest").replace(/\b(ngl)\b/g,"not gonna lie")
+  .replace(/\b(fr|istg)\b/g,"for real").replace(/\brn\b/g,"right now")
+  .replace(/\b(omg)\b/g,"oh my gosh").replace(/\b(lol|lmao|lmfao)\b/g,"laughing")
+  .replace(/\b(smh)\b/g,"shaking my head").replace(/\b(wyd)\b/g,"what are you doing")
+  .replace(/\bwym\b/g,"what do you mean").replace(/\bimo\b/g,"in my opinion")
+  .replace(/\bbtw\b/g,"by the way").replace(/\bbrb\b/g,"be right back")
+  .replace(/\bty(sm)?\b/g,"thank you").replace(/\b(?:pls|plz)\b/g,"please")
+  .replace(/[^a-z0-9'!?\s]/g," ").replace(/\s+/g," ").trim();
  const has=p=>p.test(s);
- const aimedInsult=/(?:\\b(?:you|you're|you are|your|me ma mo|this bot|this alien|stupid bot|dumb bot|useless bot)\\b\\s+(?:(?:are|r|so|really|very|just|such a|the)\\s+)?(?:a\\s+|an\\s+)?(?:stupid|dumb|idiot|idiotic|moron|moronic|ugly|annoying|useless|trash|garbage|pathetic|worthless|loser|boring|cringe|weird|gross|disgusting|awful|terrible|bad|fake|broken|slow|clueless|hopeless|rubbish|lame|creepy|mean|horrible|clown|fool|jerk|failure|the worst)\\b|\\b(?:you|you're|you are|your|u)\\s+(?:totally\\s+)?(?:suck|suck at this|suck at everything|are trash|are garbage|are the worst|ain't smart|are dumb)\\b|\\b(?:shut up|nobody likes you|no one likes you|i hate you|go away)\\b)/i.test(s)
+ const aimedInsult=/(?:\b(?:you|you're|you are|your|me ma mo|this bot|this alien|stupid bot|dumb bot|useless bot)\b\s+(?:(?:are|r|so|really|very|just|such a|the)\s+)?(?:a\s+|an\s+)?(?:stupid|dumb|idiot|idiotic|moron|moronic|ugly|annoying|useless|trash|garbage|pathetic|worthless|loser|boring|cringe|weird|gross|disgusting|awful|terrible|bad|fake|broken|slow|clueless|hopeless|rubbish|lame|creepy|mean|horrible|clown|fool|jerk|failure|the worst)\b|\b(?:you|you're|you are|your|u)\s+(?:totally\s+)?(?:suck|suck at this|suck at everything|are trash|are garbage|are the worst|ain't smart|are dumb)\b|\b(?:shut up|nobody likes you|no one likes you|i hate you|go away)\b)/i.test(s)
 ;
  if(aimedInsult)return "sad";
  // Ignore explicitly negated emotion words so "I'm not sad" doesn't trigger SAD.
- const moodText=s.replace(/\\b(?:not|never|no longer|isn't|aren't|wasn't|don't|doesn't|didn't)\\s+(?:really\\s+)?(?:sad|angry|mad|happy|excited|confused|surprised|sleepy|tired|worried|nervous|scared|upset)\\b/g," ");
+ const moodText=s.replace(/\b(?:not|never|no longer|isn't|aren't|wasn't|don't|doesn't|didn't)\s+(?:really\s+)?(?:sad|angry|mad|happy|excited|confused|surprised|sleepy|tired|worried|nervous|scared|upset)\b/g," ");
  const moods=[
-  ["sad",/\\b(sad|feeling blue|feel blue|rough day|bad day|worst day|not doing great|not okay|not ok|feel empty|feeling empty|feel alone|feeling alone|nobody cares|no one cares|miss them|miss him|miss her|rejected|left me out|left out|unwanted|invisible|i failed|i messed up|i ruined it|let everyone down|guilty|regret it|embarrassed|failure|nothing is going right|everything went wrong|everything sucks|this sucks|stressed|stressed out|under pressure|overwhelmed|too much going on|can't deal|cant deal|homesick|left behind|worried|scared|freaking out|hard time|going through it|not feeling myself|awful|terrible|heartbroken|devastated|miserable|lonely|crying|upset|hurt|disappointed|unhappy|gloomy|depressed|nervous|afraid)\\b/i],
-  ["angry",/\\b(so mad|really mad|mad at you|i'm mad|i'm angry|getting angry|making me mad|that makes me mad|annoying|driving me crazy|on my nerves|last nerve|fed up|had enough|i've had it|can't stand|cant stand|i hate this|ridiculous|not fair|frustrating|irritated|furious|pissed off|fuming|livid|rage|angry|mad)\\b/i],
-  ["confused",/\\b(don't get it|dont get it|don't understand|dont understand|i'm confused|makes no sense|what does that mean|what's that supposed to mean|can you explain|explain that again|say that again|come again|wait what|huh|i'm lost|no clue|no idea what that means|not following|you lost me|i don't follow|which one|how does that work|why would that happen|what are you talking about|confused|confusing)\\b/i],
-  ["surprised",/\\b(are you serious|you're kidding|no freaking way|no way|can't believe it|cant believe it|can't be real|that's crazy|thats crazy|that's wild|thats wild|what just happened|did that really happen|for real|seriously|wait a minute|hold on|oh wow|oh my gosh|oh my god|what the heck|unbelievable|shocked|shocking|unexpected|surprised|surprise)\\b/i],
-  ["sleepy",/\\b(need sleep|need a nap|could use a nap|ready for bed|going to sleep|about to sleep|can't keep my eyes open|barely awake|half asleep|so sleepy|very tired|really tired|super tired|worn out|wiped out|exhausted|sleep deprived|long day|i'm beat|i'm drained|no energy|low energy|sleepy|tired|bedtime|good night)\\b/i],
-  ["excited",/\\b(so excited|this is exciting|can't wait|cant wait|looking forward to it|counting down|lets go|let's go|we did it|i did it|finally|it's happening|best day ever|this is awesome|this is amazing|i got accepted|i won|we won|big news|guess what|you won't believe|hyped|pumped|thrilled|ecstatic|woohoo|yesss|yay|heck yeah|heck yes|excited)\\b/i],
-  ["happy",/\\b(i'm happy|feeling good|feel good|doing great|pretty good|life is good|having a good day|best day|made my day|i'm proud|proud of myself|i did well|that went well|it worked|we got this|grateful|thank goodness|what a relief|such a relief|feel better|feeling better|much better|all good|no worries|so kind|you're so nice|appreciate that|means a lot|love that|love it|i love this|thankful|blessed|awesome|fantastic|wonderful|brilliant|great|happy|glad|thanks|thank you|nice|sweet|proud)\\b/i]
+  ["sad",/\b(sad|feeling blue|feel blue|rough day|bad day|worst day|not doing great|not okay|not ok|feel empty|feeling empty|feel alone|feeling alone|nobody cares|no one cares|miss them|miss him|miss her|rejected|left me out|left out|unwanted|invisible|i failed|i messed up|i ruined it|let everyone down|guilty|regret it|embarrassed|failure|nothing is going right|everything went wrong|everything sucks|this sucks|stressed|stressed out|under pressure|overwhelmed|too much going on|can't deal|cant deal|homesick|left behind|worried|scared|freaking out|hard time|going through it|not feeling myself|awful|terrible|heartbroken|devastated|miserable|lonely|crying|upset|hurt|disappointed|unhappy|gloomy|depressed|nervous|afraid)\b/i],
+  ["angry",/\b(so mad|really mad|mad at you|i'm mad|i'm angry|getting angry|making me mad|that makes me mad|annoying|driving me crazy|on my nerves|last nerve|fed up|had enough|i've had it|can't stand|cant stand|i hate this|ridiculous|not fair|frustrating|irritated|furious|pissed off|fuming|livid|rage|angry|mad)\b/i],
+  ["confused",/\b(don't get it|dont get it|don't understand|dont understand|i'm confused|makes no sense|what does that mean|what's that supposed to mean|can you explain|explain that again|say that again|come again|wait what|huh|i'm lost|no clue|no idea what that means|not following|you lost me|i don't follow|which one|how does that work|why would that happen|what are you talking about|confused|confusing)\b/i],
+  ["surprised",/\b(are you serious|you're kidding|no freaking way|no way|can't believe it|cant believe it|can't be real|that's crazy|thats crazy|that's wild|thats wild|what just happened|did that really happen|for real|seriously|wait a minute|hold on|oh wow|oh my gosh|oh my god|what the heck|unbelievable|shocked|shocking|unexpected|surprised|surprise)\b/i],
+  ["sleepy",/\b(need sleep|need a nap|could use a nap|ready for bed|going to sleep|about to sleep|can't keep my eyes open|barely awake|half asleep|so sleepy|very tired|really tired|super tired|worn out|wiped out|exhausted|sleep deprived|long day|i'm beat|i'm drained|no energy|low energy|sleepy|tired|bedtime|good night)\b/i],
+  ["excited",/\b(so excited|this is exciting|can't wait|cant wait|looking forward to it|counting down|lets go|let's go|we did it|i did it|finally|it's happening|best day ever|this is awesome|this is amazing|i got accepted|i won|we won|big news|guess what|you won't believe|hyped|pumped|thrilled|ecstatic|woohoo|yesss|yay|heck yeah|heck yes|excited)\b/i],
+  ["happy",/\b(i'm happy|feeling good|feel good|doing great|pretty good|life is good|having a good day|best day|made my day|i'm proud|proud of myself|i did well|that went well|it worked|we got this|grateful|thank goodness|what a relief|such a relief|feel better|feeling better|much better|all good|no worries|so kind|you're so nice|appreciate that|means a lot|love that|love it|i love this|thankful|blessed|awesome|fantastic|wonderful|brilliant|great|happy|glad|thanks|thank you|nice|sweet|proud)\b/i]
  ];
  // Pick the emotion whose matching phrase appears latest in the message.
  let chosen="neutral",latest=-1;
@@ -212,7 +212,7 @@ function detectMood(text){
  }
  if(chosen!=="neutral")return chosen;
  if(/[!?]{2,}/.test(text))return "surprised";
- if(has(/\\b(hi|hello|hey|hiya|good morning|good afternoon|good evening)\\b/))return "happy";
+ if(has(/\b(hi|hello|hey|hiya|good morning|good afternoon|good evening)\b/))return "happy";
  return "neutral";
 }
 function addMessage(text,who="bot"){
@@ -320,7 +320,15 @@ async function answer(original){
   return "I couldn't reach my web-search connection just now. I don't want to make up an answer. Try again in a moment!";
  }
  if(/^(ok|okay|cool|nice|wow|got it|understood)$/i.test(low))return "Okey dokey. I'm here. Probably upside down, but here.";
- return "Hmm, my alien brain isn't sure what you mean yet. You can chat with me, ask me a question, or say 'search' followed by a topic. If it needs up-to-date facts, I'll search the web!";
+ // Respond to ordinary statements instead of sending every unfamiliar phrase to the fallback.
+ if(!/[?]$/.test(q)){
+  if(/^(i|im|i'm)\\s+/i.test(q))return "Ohhh, okay! Tell me more — what happened?";
+  if(/^my\\s+/i.test(q))return "Wait, really? Tell me more about that!";
+  if(/^(you|u)\\s+/i.test(q))return "Is that what you think? 👽 Go on, I'm listening.";
+  if(/^(we|they|he|she|it)\\s+/i.test(q))return "Ooo, interesting. What happened next?";
+  return "I hear you! Give me a little more context so I can follow along.";
+ }
+ return "I didn't quite catch that. Try saying it another way, or give me a little more detail. I'm listening! 👽";
 }
 async function sendMessage(){
  if(busy)return;const q=promptBox.value.trim();if(!q)return;busy=true;send.disabled=true;promptBox.value="";addMessage(q,"user");memory.lastQuestion=q;
