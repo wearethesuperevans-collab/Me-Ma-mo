@@ -187,11 +187,11 @@ function detectMood(text){
   .replace(/\\b(smh)\\b/g,"shaking my head").replace(/\\b(wyd)\\b/g,"what are you doing")
   .replace(/\\bwym\\b/g,"what do you mean").replace(/\\bimo\\b/g,"in my opinion")
   .replace(/\\bbtw\\b/g,"by the way").replace(/\\bbrb\\b/g,"be right back")
-  .replace(/\\bty(sm)?\\b/g,"thank you").replace(/\\bpls|plz\\b/g,"please")
+  .replace(/\\bty(sm)?\\b/g,"thank you").replace(/\\b(?:pls|plz)\\b/g,"please")
   .replace(/[^a-z0-9'!?\\s]/g," ").replace(/\\s+/g," ").trim();
  const has=p=>p.test(s);
- const aimedInsult=/(?:\\b(?:you|you're|you are|your|me ma mo|this bot|this alien|stupid bot|dumb bot|useless bot)\\b\\s+(?:(?:are|r|so|really|very|just|such a|the)\\s+)?(?:a\\s+)?(?:stupid|dumb|idiot|idiotic|moron|moronic|ugly|annoying|useless|trash|garbage|pathetic|worthless|loser|boring|cringe|weird|gross|disgusting|awful|terrible|bad|fake|broken|slow|clueless|hopeless|rubbish|lame|creepy|mean|horrible|the worst)\\b|\\b(?:you|you're|you are|your|u)\\s+(?:totally\\s+)?(?:suck|suck at this|suck at everything|are trash|are garbage|are the worst|ain't smart|are dumb)\\b|\\b(?:shut up|nobody likes you|no one likes you|i hate you|go away)\\b)/i.test(s)
-  && !/\\bnot\\s+(?:really\\s+)?(?:bad|stupid|dumb|annoying|ugly|useless)\\b/i.test(s);
+ const aimedInsult=/(?:\\b(?:you|you're|you are|your|me ma mo|this bot|this alien|stupid bot|dumb bot|useless bot)\\b\\s+(?:(?:are|r|so|really|very|just|such a|the)\\s+)?(?:a\\s+|an\\s+)?(?:stupid|dumb|idiot|idiotic|moron|moronic|ugly|annoying|useless|trash|garbage|pathetic|worthless|loser|boring|cringe|weird|gross|disgusting|awful|terrible|bad|fake|broken|slow|clueless|hopeless|rubbish|lame|creepy|mean|horrible|clown|fool|jerk|failure|the worst)\\b|\\b(?:you|you're|you are|your|u)\\s+(?:totally\\s+)?(?:suck|suck at this|suck at everything|are trash|are garbage|are the worst|ain't smart|are dumb)\\b|\\b(?:shut up|nobody likes you|no one likes you|i hate you|go away)\\b)/i.test(s)
+;
  if(aimedInsult)return "sad";
  // Ignore explicitly negated emotion words so "I'm not sad" doesn't trigger SAD.
  const moodText=s.replace(/\\b(?:not|never|no longer|isn't|aren't|wasn't|don't|doesn't|didn't)\\s+(?:really\\s+)?(?:sad|angry|mad|happy|excited|confused|surprised|sleepy|tired|worried|nervous|scared|upset)\\b/g," ");
