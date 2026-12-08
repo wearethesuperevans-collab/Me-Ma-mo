@@ -249,6 +249,7 @@ function detectMood(text){
  return "neutral";
 }
 let droolActive=false,droolLandTimer=null;
+let tacoNoCount=0;
 function updateDroolGeometry(animate=false){
  if(!droolActive)return;
  const svg=$("droolSvg"),head=$("alienHead"),bar=$("prompt"),fx=$("droolFX");
@@ -448,10 +449,36 @@ async function answer(original){
   ][Math.floor(Math.random()*8)];
 }
 async function sendMessage(){
- if(busy)return;const q=promptBox.value.trim();if(!q)return;busy=true;send.disabled=true;promptBox.value="";addMessage(q,"user");memory.lastQuestion=q;if(/^no(?:\s+taco)?[.!?]*$/i.test(q.trim()))stopDrool();else if(mentionsForbiddenSnacks(q))triggerDrool();
- try{setAlienMood(detectMood(q));const a=await answer(q);memory.lastAnswer=a;addMessage(a,"bot");}
- catch(e){console.error(e);addMessage("My knowledge link had a temporary interruption. Please try that again.");}
- finally{busy=false;send.disabled=false;promptBox.focus();}
+ if(busy)return;
+ const q=promptBox.value.trim();if(!q)return;
+ busy=true;send.disabled=true;promptBox.value="";
+ addMessage(q,"user");memory.lastQuestion=q;
+ const isPlainNo=/^no[.!?]*$/i.test(q);
+ let specialReply=null,specialMood=null;
+ if(isPlainNo&&droolActive){
+  stopDrool();tacoNoCount=1;
+  specialReply="NO TACO?! 😭";
+  specialMood="surprised";
+ }else if(isPlainNo&&tacoNoCount===1){
+  tacoNoCount=0;
+  specialReply="Awwww... 😢";
+  specialMood="sad";
+ }else if(/^no taco[.!?]*$/i.test(q)){
+  stopDrool();tacoNoCount=0;
+ }else if(mentionsForbiddenSnacks(q)){
+  tacoNoCount=0;triggerDrool();
+ }else if(!isPlainNo){
+  tacoNoCount=0;
+ }
+ try{
+  setAlienMood(specialMood||detectMood(q));
+  const a=specialReply||await answer(q);
+  memory.lastAnswer=a;addMessage(a,"bot");
+ }catch(e){
+  console.error(e);addMessage("My knowledge link had a temporary interruption. Please try that again.");
+ }finally{
+  busy=false;send.disabled=false;promptBox.focus();
+ }
 }
 send.addEventListener("click",sendMessage);
 promptBox.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();sendMessage();}});
