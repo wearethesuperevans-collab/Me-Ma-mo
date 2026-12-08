@@ -81,33 +81,34 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
 </div>
 <main>
  <section class="hero">
-  <div class="readouts left"><b>SPECIES</b>UNKNOWN<br>ORIGIN: DEEP SPACE<br>MOOD: CURIOUS</div>
-  <div class="readouts right"><b>NEURAL LINK</b>ACTIVE<br>CORE: STABLE<br>SCANNING: IDLE</div>
+  <div class="readouts left"><b>SPECIES</b>SPACE GOBLIN<br>HOME: SOMEWHERE<br>MOOD: SNACKISH</div>
+  <div class="readouts right"><b>BRAIN CELL</b>PROBABLY 3<br>VIBES: EXCELLENT<br>SNACK RADAR: ON</div>
   <div class="scanline"></div>
   <div class="alien">
    <div class="alienGlow"></div>
    <svg viewBox="0 0 220 235" role="img" aria-label="Green friendly alien head with two antennae and large black eyes">
     <defs>
-     <radialGradient id="skin" cx="40%" cy="25%" r="80%"><stop offset="0" stop-color="#d5ff9b"/><stop offset=".38" stop-color="#9be85e"/><stop offset=".78" stop-color="#63b83e"/><stop offset="1" stop-color="#326d2c"/></radialGradient>
-     <linearGradient id="stem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d2ff9d"/><stop offset="1" stop-color="#4c9b35"/></linearGradient>
-     <radialGradient id="eye" cx="35%" cy="25%" r="75%"><stop stop-color="#34422e"/><stop offset=".35" stop-color="#10170f"/><stop offset="1" stop-color="#020402"/></radialGradient>
+     <radialGradient id="skin" cx="35%" cy="22%" r="82%"><stop offset="0" stop-color="#caff91"/><stop offset=".42" stop-color="#91df4e"/><stop offset=".82" stop-color="#66b83c"/><stop offset="1" stop-color="#438b32"/></radialGradient>
+     <linearGradient id="stem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c9ff8b"/><stop offset="1" stop-color="#579f38"/></linearGradient>
+     <radialGradient id="eye" cx="34%" cy="22%" r="78%"><stop stop-color="#263222"/><stop offset=".3" stop-color="#080d08"/><stop offset="1" stop-color="#000"/></radialGradient>
      <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+     <filter id="plush"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="7" result="noise"/><feColorMatrix in="noise" type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .08"/></feComponentTransfer><feBlend in="SourceGraphic" mode="soft-light"/></filter>
     </defs>
-    <ellipse cx="77" cy="45" rx="7" ry="23" fill="url(#stem)" transform="rotate(-13 77 45)"/>
-    <ellipse cx="143" cy="45" rx="7" ry="23" fill="url(#stem)" transform="rotate(13 143 45)"/>
-    <circle cx="74" cy="20" r="10" fill="#a8f36b"/><circle cx="146" cy="20" r="10" fill="#a8f36b"/>
+    <path d="M76 75 Q70 48 73 29" fill="none" stroke="#579f38" stroke-width="13" stroke-linecap="round"/><path d="M76 72 Q72 47 74 29" fill="none" stroke="url(#stem)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M144 75 Q150 48 147 29" fill="none" stroke="#579f38" stroke-width="13" stroke-linecap="round"/><path d="M144 72 Q148 47 146 29" fill="none" stroke="url(#stem)" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="74" cy="22" r="11" fill="#8bd94d" stroke="#c6ff91" stroke-width="2"/><circle cx="146" cy="22" r="11" fill="#8bd94d" stroke="#c6ff91" stroke-width="2"/>
     <ellipse cx="110" cy="128" rx="83" ry="87" fill="#72ca49" opacity=".25" filter="url(#soft)"/>
-    <path d="M110 49 C67 48 34 72 28 117 C20 169 54 211 110 216 C166 211 200 169 192 117 C186 72 153 48 110 49Z" fill="url(#skin)" stroke="#baff85" stroke-width="2"/>
+    <path d="M110 49 C66 47 31 72 26 119 C20 171 53 211 110 217 C167 211 200 171 194 119 C189 72 154 47 110 49Z" fill="url(#skin)" stroke="#baff85" stroke-width="2.5" filter="url(#plush)"/>
     <path d="M48 111 C56 79 79 63 103 60" fill="none" stroke="#e0ffb6" stroke-width="5" opacity=".25" stroke-linecap="round"/>
-    <ellipse cx="76" cy="132" rx="27" ry="39" fill="url(#eye)" stroke="#4b773c" stroke-width="2" transform="rotate(-12 76 132)"/>
+    <ellipse cx="76" cy="132" rx="28" ry="40" fill="url(#eye)" stroke="#477a34" stroke-width="1.5" transform="rotate(-12 76 132)"/>
     <ellipse cx="144" cy="132" rx="27" ry="39" fill="url(#eye)" stroke="#4b773c" stroke-width="2" transform="rotate(12 144 132)"/>
     <ellipse cx="67" cy="116" rx="7" ry="12" fill="#efffe3" opacity=".75" transform="rotate(-18 67 116)"/>
     <ellipse cx="135" cy="116" rx="7" ry="12" fill="#efffe3" opacity=".75" transform="rotate(-18 135 116)"/>
-    <path d="M96 180 Q110 186 124 180" fill="none" stroke="#376e2d" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+    <path d="M99 184 Q110 191 121 184" fill="none" stroke="#376e2d" stroke-width="3" stroke-linecap="round" opacity=".75"/>
     <path d="M39 155 Q44 190 77 203" fill="none" stroke="#e0ffb6" stroke-width="3" opacity=".2" stroke-linecap="round"/>
    </svg>
   </div>
-  <div class="heroLabel"><span>●</span> ME MA MO IS AWAKE <span>●</span></div>
+  <div class="heroLabel"><span>✦</span> HI. I LIVE HERE NOW. <span>✦</span></div>
  </section>
  <section class="chat" id="chat" aria-live="polite"></section>
  <section class="composer">
@@ -121,7 +122,7 @@ const $=id=>document.getElementById(id);
 const chat=$("chat"),promptBox=$("prompt"),send=$("send");
 const memory={name:"",facts:[],lastQuestion:"",lastAnswer:""};
 let busy=false;
-const jokes=["Why did the alien visit Earth? It heard the Wi-Fi was out of this world.","I tried to learn human small talk. The results were... astronomically awkward.","Earth is a strange planet. You have to pay money to leave it.","My favorite planet is Earth. The snacks are excellent."];
+const jokes=["Why did I visit Earth? Your planet has snacks. I rest my case.","I tried to eat a moon once. Turns out it was a cheese wheel. Delicious mistake.","I asked a human what “brb” means. They said “be right back.” I waited three hours. Rude.","My favorite Earth food is pizza. It is a triangle. A delicious triangle."];
 function addMessage(text,who="bot"){
  const el=document.createElement("div");el.className="message "+(who==="user"?"user":"bot");
  const label=document.createElement("span");label.className="label";label.textContent=who==="user"?"YOU":"ME MA MO";
@@ -141,11 +142,11 @@ async function searchTopic(q){
  }catch(e){return null}
 }
 function conversational(q){
- if(/^(hi|hello|hey|yo|good morning|good afternoon|good evening)( there)?[!. ]*$/i.test(q))return ["Greetings, Earth visitor. My systems are awake. What shall we explore?","Hello! Me Ma Mo is online. What can I help you discover?","Hey there. I was just observing the stars. What is happening on Earth?"][Math.floor(Math.random()*3)];
- if(/how are you|you good/i.test(q))return "My alien brain is running smoothly. Curiosity levels are high.";
- if(/who are you|what are you/i.test(q))return "I am Me Ma Mo, an extraterrestrial intelligence interface. I can chat, explain topics, solve calculations, remember facts during this session, and search for information.";
- if(/what can you do/i.test(q))return "I can answer questions, explain science and history, help with school topics, solve calculations, remember facts during this session, tell jokes, and look up information online. I communicate through text, not voice.";
- if(/thank(s| you)/i.test(q))return "You're welcome, Earth friend. Happy to help.";
+ if(/^(hi|hello|hey|yo|good morning|good afternoon|good evening)( there)?[!. ]*$/i.test(q))return ["HEYYYY! 👽 What are we getting into today?","Hiiii! I was just floating around doing alien stuff. What’s up?","YOOOO. Tell me the Earth news. Is it still doing the weather thing?"][Math.floor(Math.random()*3)];
+ if(/how are you|you good/i.test(q))return "Pretty good! I found a space rock earlier. It was a potato. Still counts.";
+ if(/who are you|what are you/i.test(q))return "I am Me Ma Mo! Tiny alien. Big thoughts. Questionable dance moves. I can chat, explain stuff, solve math, remember things while we hang out, and look things up.";
+ if(/what can you do/i.test(q))return "I can answer questions, help with school stuff, explain science, solve math, remember things for this session, tell jokes, and search the internet. Also, I am very good at being green.";
+ if(/thank(s| you)/i.test(q))return "No problemo! That's what this little space bean is here for. 👽";
  if(/what time/i.test(q))return "The local time on this device is "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+".";
  if(/what date|what day/i.test(q))return "Today is "+new Date().toLocaleDateString([],{weekday:"long",month:"long",day:"numeric",year:"numeric"})+".";
  return null;
@@ -154,24 +155,24 @@ async function answer(original){
  let q=original.trim(),low=q.toLowerCase(),short=/\bsimple\s*[.!?]*$/i.test(low);
  if(short){q=q.replace(/\bsimple\s*[.!?]*$/i,"").trim();low=q.toLowerCase();}
  const greeting=conversational(q);if(greeting)return greeting;
- if(low==="status"||low.includes("system status"))return "Alien systems online. Neural core stable. Starfield synchronized. Text interface active.";
+ if(low==="status"||low.includes("system status"))return "All good over here! Stars are sparkly, brain is wiggling, and I am ready to go.";
  if(low==="joke"||low.includes("tell me a joke"))return jokes[Math.floor(Math.random()*jokes.length)];
  if(low.startsWith("my name is ")||low.startsWith("call me ")){memory.name=q.replace(/^my name is |^call me /i,"").trim();return "Transmission received. I will call you "+memory.name+" during this session.";}
  if(low.includes("what is my name")||low.includes("what's my name"))return memory.name?"Your name is "+memory.name+".":"You have not told me your name yet.";
- if(low.startsWith("remember ")) {const fact=q.replace(/^remember (that )?/i,"").trim();if(fact)memory.facts.push(fact);return "Memory crystal updated. I will remember that during this session.";}
- if(low.includes("what do you remember")||low==="list my memories")return memory.facts.length?"Here is what I remember:\n"+memory.facts.map((x,i)=>(i+1)+". "+x).join("\n"):"My memory crystals are empty so far.";
- if(["forget my memories","clear memories","forget what i told you"].includes(low)){memory.facts=[];memory.name="";return "Session memories cleared.";}
- const eq=simpleMath(q);if(eq!==null)return "The answer is "+eq+".";
+ if(low.startsWith("remember ")) {const fact=q.replace(/^remember (that )?/i,"").trim();if(fact)memory.facts.push(fact);return "Ooo, new fact! I tucked it into my brain pocket. I can remember it during this session.";}
+ if(low.includes("what do you remember")||low==="list my memories")return memory.facts.length?"Here is what I remember:\n"+memory.facts.map((x,i)=>(i+1)+". "+x).join("\n"):"My brain pocket is empty. Put something in it!";
+ if(["forget my memories","clear memories","forget what i told you"].includes(low)){memory.facts=[];memory.name="";return "Brain pocket emptied. Fresh start!";}
+ const eq=simpleMath(q);if(eq!==null)return "I did the number magic! The answer is "+eq+".";
  const alg=q.match(/solve\s+(-?\d*\.?\d*)\s*x\s*([+-])\s*(\d*\.?\d+)\s*=\s*(-?\d*\.?\d+)/i);
  if(alg){const a=Number(alg[1]||1),b=(alg[2]==="-"?-1:1)*Number(alg[3]),c=Number(alg[4]);if(a!==0)return "Subtract "+b+" from both sides, then divide by "+a+". Therefore, x = "+((c-b)/a)+".";}
  if(low.startsWith("search "))q=q.slice(7).trim();
  const isQuestion=/[?]$/.test(q)||/^(what|why|how|when|where|who|which|explain|define|describe|tell me about|compare|summarize)\b/i.test(q);
  if(isQuestion||original.toLowerCase().startsWith("search ")){
   const result=await searchTopic(q);if(result)return short?result.slice(0,700):result;
-  return "I could not find a reliable result for that. Try adding a more specific topic.";
+  return "Hmm, my tiny alien brain could not find that one. Try saying it a different way?";
  }
- if(/^(ok|okay|cool|nice|wow|got it|understood)$/i.test(low))return "Acknowledged. I am standing by.";
- return "I am listening through text. Ask me a question, give me a topic to research, or try a command from my command database.";
+ if(/^(ok|okay|cool|nice|wow|got it|understood)$/i.test(low))return "Okey dokey. I am here. Probably upside down, but here.";
+ return "Wait, I think I understood that. Maybe. Try asking me a question, give me a topic to look up, or tell me what we are doing!";
 }
 async function sendMessage(){
  if(busy)return;const q=promptBox.value.trim();if(!q)return;busy=true;send.disabled=true;promptBox.value="";addMessage(q,"user");memory.lastQuestion=q;
@@ -187,7 +188,7 @@ const canvas=$("space"),ctx=canvas.getContext("2d");let stars=[];
 function resizeStars(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(150,Math.floor(innerWidth*innerHeight/6500))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.35+.25,a:Math.random()*.55+.2,p:Math.random()*Math.PI*2}));}
 function drawStars(t){ctx.clearRect(0,0,innerWidth,innerHeight);for(const s of stars){const alpha=s.a*(.65+.35*Math.sin(t*.001+s.p));ctx.fillStyle="rgba(207,255,185,"+alpha+")";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}requestAnimationFrame(drawStars);}
 addEventListener("resize",resizeStars);resizeStars();requestAnimationFrame(drawStars);
-addMessage("Greetings, Earth visitor. I am Me Ma Mo. My systems are online, and my curiosity is unlimited. What shall we explore?","bot");
+addMessage("HIIII. I am Me Ma Mo. I came from space and I have absolutely no idea what is going on. Wanna do something?","bot");
 </script>
 </body>
 </html>
