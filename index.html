@@ -126,7 +126,7 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
    </svg>
   </div>
 <div id="menu">
- <h3>ME MA MO // COMMAND DATABASE</h3>
+ <h3>BEEBUS // COMMAND DATABASE</h3>
  <div class="cmd"><strong>status</strong> — Check system status</div>
  <div class="cmd"><strong>remember [fact]</strong> — Remember something for this session</div>
  <div class="cmd"><strong>what do you remember?</strong> — Recall session memories</div>
@@ -347,7 +347,7 @@ async function searchTopic(q){
   }
   return "I found a few things that might help:\n\n"+found.map((item,i)=>(i+1)+". "+item.title+"\n"+item.snippet+"\nSource: "+item.url).join("\n\n");
  }catch(error){
-  console.warn("Me Ma Mo search error:",error);
+  console.warn("Beebus search error:",error);
   return null;
  }
 }
@@ -363,7 +363,8 @@ function conversational(q){
  if(/^(how are you|how r u|you good|are you okay|how'?s it going)$/.test(s))return choose(["Pretty good! I found a space rock earlier. It was a potato. Still counts.","I'm doing great! My antennae are antennaeing.","Living the dream. Well, floating the dream. I don't have legs."]);
  if(/^(what are you doing|wyd|what you doing)$/.test(s))return choose(["Floating. Thinking. Forgetting why I entered this room.","Watching the stars. One of them winked. Suspicious.","Waiting for you to say something interesting. No pressure."]);
  if(/^(who are you|what are you|what is your name|whats your name|what's your name)$/.test(s))return "I'm Beebus! Your friendly neighborhood space bean. Big head, tiny mouth, enormous curiosity. 👽";
- if(/\b(?:space ?ship|spaceship|ufo|your ship|ship)\b/.test(s))return choose(["MY SPACESHIP?! 🚀 It's a shiny little saucer called the Blorp-mobile. The steering wheel is a waffle and the horn goes *pew pew*.","Oh, my ship! It's parked behind a very suspicious moon. It has 3 engines, 2 cup holders, and one tiny dent from a space pigeon.","The Beebus Blorp Cruiser! Fast, green, and powered by cosmic giggles. Sometimes it makes toast instead of taking off."]);\n if(/^(what can you do|help|commands)$/.test(s))return "I can chat, answer questions, help explain school topics, do basic math, remember facts during this session, and tell jokes. I have many talents. Most are snack-related.";
+ if(/\b(?:space ?ship|spaceship|ufo|your ship|ship)\b/.test(s))return choose(["MY SPACESHIP?! 🚀 It's a shiny little saucer called the Blorp-mobile. The steering wheel is a waffle and the horn goes *pew pew*.","Oh, my ship! It's parked behind a very suspicious moon. It has 3 engines, 2 cup holders, and one tiny dent from a space pigeon.","The Beebus Blorp Cruiser! Fast, green, and powered by cosmic giggles. Sometimes it makes toast instead of taking off."]);
+ if(/^(what can you do|help|commands)$/.test(s))return "I can chat, answer questions, help explain school topics, do basic math, remember facts during this session, and tell jokes. I have many talents. Most are snack-related.";
  if(/^(thank you|thanks|thx|ty|thank u)$/.test(s))return choose(["No problemo! That's what this little space bean is here for. 👽","Anytime! I accept payment in moon rocks.","You're welcome! I shall add this kindness to my imaginary scrapbook."]);
  if(/^(sorry|my bad|oops|i apologize)$/.test(s))return "You're all good! No worries. My brain has mistaken a toaster for a spaceship before.";
  if(/^(lol|lmao|haha|hahaha|😂+|😭+)$/.test(s))return choose(["I knew I was funny. My planet voted me funniest floating head.","Hehehe. Earth humor is growing on me.","Glad someone appreciates my highly advanced comedy circuits."]);
@@ -455,7 +456,9 @@ async function sendMessage(){
  addMessage(q,"user");memory.lastQuestion=q;
  const isPlainNo=/^no[.!?]*$/i.test(q);
  let specialReply=null,specialMood=null;
- if(isPlainNo&&droolActive){
+ const saidBeebusName=/\bbeebus\b/i.test(q);
+ if(saidBeebusName){specialMood="happy";if(/^beebus[.!?]*$/i.test(q))specialReply="YOU SAID MY NAME!! 😄💚 I LOVE WHEN YOU SAY BEEBUS!";}
+ if(!specialReply&&isPlainNo&&droolActive){
   stopDrool();tacoNoCount=1;
   specialReply="NO TACO?! 😭";
   specialMood="surprised";
