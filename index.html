@@ -24,11 +24,11 @@ button{cursor:pointer}
 .status i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
 .iconBtn{width:37px;height:37px;border:1px solid var(--line);border-radius:10px;background:rgba(156,255,101,.055);color:var(--mint);font-size:17px}
 main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column;max-width:980px;width:100%;margin:0 auto;padding:0 15px}
-.hero{height:clamp(205px,34vh,300px);flex:0 0 auto;position:relative;display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(156,255,101,.09);overflow:hidden}
+.hero{height:clamp(255px,39vh,340px);flex:0 0 auto;position:relative;display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(156,255,101,.09);overflow:hidden}
 .hero:before,.hero:after{content:"";position:absolute;width:min(78vw,430px);height:min(78vw,430px);border:1px solid rgba(156,255,101,.12);border-radius:50%;box-shadow:0 0 40px rgba(156,255,101,.035),inset 0 0 40px rgba(156,255,101,.025)}
 .hero:after{width:min(60vw,330px);height:min(60vw,330px);border-style:dashed;animation:orbit 48s linear infinite}
 .scanline{position:absolute;left:10%;right:10%;height:1px;top:50%;background:linear-gradient(90deg,transparent,rgba(156,255,101,.32),transparent);filter:drop-shadow(0 0 5px var(--green))}
-.alien{position:relative;width:190px;height:205px;z-index:2;filter:drop-shadow(0 0 20px rgba(116,255,82,.22));animation:float 5s ease-in-out infinite}
+.alien{position:relative;width:220px;height:270px;z-index:2;filter:drop-shadow(0 0 20px rgba(116,255,82,.22));animation:float 5s ease-in-out infinite}
 .alien svg{width:100%;height:100%;overflow:visible}
 .alienGlow{position:absolute;inset:25% 10% 4%;border-radius:50%;background:rgba(111,255,73,.12);filter:blur(28px);z-index:-1}
 .heroLabel{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:9px ui-monospace,monospace;letter-spacing:3px;color:#89b97a}
@@ -57,7 +57,7 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes orbit{to{transform:rotate(360deg)}}
 @keyframes arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:520px){.topbar{height:58px;flex-basis:58px;padding:0 11px}.brandName{font-size:13px;letter-spacing:2.7px}.status{font-size:7px;letter-spacing:.8px}.hero{height:clamp(190px,31vh,245px)}.alien{width:164px;height:180px}.readouts{font-size:7px}.readouts b{font-size:8px}.message{font-size:13px;padding:11px 12px}main{padding:0 10px}}
+@media(max-width:520px){.alien{width:205px;height:250px}.topbar{height:58px;flex-basis:58px;padding:0 11px}.brandName{font-size:13px;letter-spacing:2.7px}.status{font-size:7px;letter-spacing:.8px}.hero{height:clamp(190px,31vh,245px)}.alien{width:164px;height:180px}.readouts{font-size:7px}.readouts b{font-size:8px}.message{font-size:13px;padding:11px 12px}main{padding:0 10px}}
 </style>
 </head>
 <body>
@@ -86,27 +86,36 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
   <div class="scanline"></div>
   <div class="alien">
    <div class="alienGlow"></div>
-   <svg viewBox="0 0 220 235" role="img" aria-label="Green friendly alien head with two antennae and large black eyes">
+   <svg viewBox="0 0 300 360" role="img" aria-label="IKEA AFTONSPARV-inspired green plush alien with round head, antennae, black eyes with white dots, small mouth, arms and legs">
     <defs>
-     <radialGradient id="skin" cx="35%" cy="22%" r="82%"><stop offset="0" stop-color="#caff91"/><stop offset=".42" stop-color="#91df4e"/><stop offset=".82" stop-color="#66b83c"/><stop offset="1" stop-color="#438b32"/></radialGradient>
-     <linearGradient id="stem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c9ff8b"/><stop offset="1" stop-color="#579f38"/></linearGradient>
-     <radialGradient id="eye" cx="34%" cy="22%" r="78%"><stop stop-color="#263222"/><stop offset=".3" stop-color="#080d08"/><stop offset="1" stop-color="#000"/></radialGradient>
-     <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
-     <filter id="plush"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="7" result="noise"/><feColorMatrix in="noise" type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .08"/></feComponentTransfer><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+     <radialGradient id="plushGreen" cx="38%" cy="24%" r="78%"><stop stop-color="#36b96e"/><stop offset=".58" stop-color="#159653"/><stop offset="1" stop-color="#08723f"/></radialGradient>
+     <linearGradient id="limbGreen" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#29ad64"/><stop offset="1" stop-color="#087440"/></linearGradient>
+     <filter id="softPlush"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="11" result="grain"/><feColorMatrix in="grain" type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .12"/></feComponentTransfer><feBlend in="SourceGraphic" mode="soft-light"/></filter>
     </defs>
-    <path d="M76 75 Q70 48 73 29" fill="none" stroke="#579f38" stroke-width="13" stroke-linecap="round"/><path d="M76 72 Q72 47 74 29" fill="none" stroke="url(#stem)" stroke-width="10" stroke-linecap="round"/>
-    <path d="M144 75 Q150 48 147 29" fill="none" stroke="#579f38" stroke-width="13" stroke-linecap="round"/><path d="M144 72 Q148 47 146 29" fill="none" stroke="url(#stem)" stroke-width="10" stroke-linecap="round"/>
-    <circle cx="74" cy="22" r="11" fill="#8bd94d" stroke="#c6ff91" stroke-width="2"/><circle cx="146" cy="22" r="11" fill="#8bd94d" stroke="#c6ff91" stroke-width="2"/>
-    <ellipse cx="110" cy="128" rx="83" ry="87" fill="#72ca49" opacity=".25" filter="url(#soft)"/>
-    <path d="M110 49 C66 47 31 72 26 119 C20 171 53 211 110 217 C167 211 200 171 194 119 C189 72 154 47 110 49Z" fill="url(#skin)" stroke="#baff85" stroke-width="2.5" filter="url(#plush)"/>
-    <path d="M48 111 C56 79 79 63 103 60" fill="none" stroke="#e0ffb6" stroke-width="5" opacity=".25" stroke-linecap="round"/>
-    <ellipse cx="76" cy="132" rx="28" ry="40" fill="url(#eye)" stroke="#477a34" stroke-width="1.5" transform="rotate(-12 76 132)"/>
-    <ellipse cx="144" cy="132" rx="27" ry="39" fill="url(#eye)" stroke="#4b773c" stroke-width="2" transform="rotate(12 144 132)"/>
-    <ellipse cx="67" cy="116" rx="7" ry="12" fill="#efffe3" opacity=".75" transform="rotate(-18 67 116)"/>
-    <ellipse cx="135" cy="116" rx="7" ry="12" fill="#efffe3" opacity=".75" transform="rotate(-18 135 116)"/>
-    <path d="M99 184 Q110 191 121 184" fill="none" stroke="#376e2d" stroke-width="3" stroke-linecap="round" opacity=".75"/>
-    <path d="M39 155 Q44 190 77 203" fill="none" stroke="#e0ffb6" stroke-width="3" opacity=".2" stroke-linecap="round"/>
-   </svg>
+    <!-- antennae: long, outward-leaning soft stalks and round embroidered tips -->
+    <path d="M93 91 Q68 48 54 23" fill="none" stroke="#087440" stroke-width="17" stroke-linecap="round"/>
+    <path d="M93 89 Q69 48 55 24" fill="none" stroke="#20a65d" stroke-width="12" stroke-linecap="round"/>
+    <path d="M207 91 Q232 48 246 23" fill="none" stroke="#087440" stroke-width="17" stroke-linecap="round"/>
+    <path d="M207 89 Q231 48 245 24" fill="none" stroke="#20a65d" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="51" cy="19" r="16" fill="#168b4c"/><circle cx="51" cy="19" r="9" fill="#e9e8dc"/>
+    <circle cx="249" cy="19" r="16" fill="#168b4c"/><circle cx="249" cy="19" r="9" fill="#101b45"/>
+    <!-- little plush body, arms and legs -->
+    <path d="M111 228 Q75 227 50 255 Q35 274 18 278 Q4 280 8 294 Q13 309 34 305 Q69 299 101 280 L199 280 Q231 299 266 305 Q287 309 292 294 Q296 280 282 278 Q265 274 250 255 Q225 227 189 228Z" fill="url(#limbGreen)" filter="url(#softPlush)"/>
+    <path d="M111 246 Q91 270 96 310 L99 337 Q102 350 132 350 Q150 350 151 335 L153 282 L147 245Z" fill="url(#limbGreen)" filter="url(#softPlush)"/>
+    <path d="M153 245 L147 282 L149 335 Q150 350 168 350 Q198 350 201 337 L204 310 Q209 270 189 246Z" fill="url(#limbGreen)" filter="url(#softPlush)"/>
+    <!-- oversized, wide plush head -->
+    <path d="M150 70 C91 70 42 94 34 147 C27 203 73 246 150 249 C227 246 273 203 266 147 C258 94 209 70 150 70Z" fill="url(#plushGreen)" stroke="#087b45" stroke-width="3" filter="url(#softPlush)"/>
+    <!-- black embroidered eye patches with two pale spots each -->
+    <path d="M90 117 C68 119 57 145 59 177 C61 204 75 222 91 216 C110 207 119 178 113 148 C109 128 101 116 90 117Z" fill="#080b0b"/>
+    <path d="M210 117 C232 119 243 145 241 177 C239 204 225 222 209 216 C190 207 181 178 187 148 C191 128 199 116 210 117Z" fill="#080b0b"/>
+    <circle cx="87" cy="157" r="10" fill="#f0f0e8"/><circle cx="94" cy="190" r="5.5" fill="#f0f0e8"/>
+    <circle cx="213" cy="157" r="10" fill="#f0f0e8"/><circle cx="206" cy="190" r="5.5" fill="#f0f0e8"/>
+    <!-- tiny simple stitched mouth -->
+    <ellipse cx="150" cy="224" rx="8" ry="3.8" fill="#06140c"/>
+    <!-- little pale embroidered marks on the hands -->
+    <ellipse cx="19" cy="291" rx="4" ry="7" fill="#d8e8d4" transform="rotate(-35 19 291)"/>
+    <ellipse cx="281" cy="291" rx="4" ry="7" fill="#d8e8d4" transform="rotate(35 281 291)"/>
+   </svg>>
   </div>
   <div class="heroLabel"><span>✦</span> HI. I LIVE HERE NOW. <span>✦</span></div>
  </section>
