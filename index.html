@@ -75,7 +75,7 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
 .message.user{background:rgba(230,255,224,.055);border:1px solid rgba(230,255,224,.1);border-right:2px solid #d9f9ce;color:#fff}
 .label{display:block;font:8px ui-monospace,monospace;letter-spacing:2px;color:#91bc80;margin-bottom:5px}
 .user .label{color:#c4d9bd}
-.droolFX{position:absolute;inset:0;width:100vw;height:100vh;z-index:4;pointer-events:none;opacity:0;overflow:visible;filter:drop-shadow(0 0 9px rgba(157,255,94,.7));transition:opacity .18s}
+.droolFX{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;opacity:0;overflow:visible;filter:drop-shadow(0 0 9px rgba(157,255,94,.7));transition:opacity .18s}
 .droolFX svg{width:100%;height:100%;overflow:visible}
 .droolFX .slimeStream{fill:none;stroke:#b9ff72;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.35s cubic-bezier(.2,.65,.35,1)}
 .droolFX .slimeHighlight{fill:none;stroke:#e7ffbd;stroke-width:3;stroke-linecap:round;opacity:.82;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.35s cubic-bezier(.2,.65,.35,1)}
@@ -253,15 +253,17 @@ function updateDroolGeometry(animate=false){
  if(!droolActive)return;
  const svg=$("droolSvg"),head=$("alienHead"),bar=$("prompt");
  if(!svg||!head||!bar)return;
- const w=innerWidth,h=innerHeight,br=bar.getBoundingClientRect();
- // Measure the animated mouth itself so the stream begins at its real on-screen position.
+ const br=bar.getBoundingClientRect(),sr=svg.getBoundingClientRect();
+ // Convert real screen positions into this fixed SVG's own coordinate space.
+ const sx=x=>x-sr.left,sy=y=>y-sr.top;
+ // Start at the CENTER of the mouth, not below its lower edge.
  const mouth=head.querySelector(".droolMouth");
  const mr=mouth?mouth.getBoundingClientRect():head.getBoundingClientRect();
- const x1=mr.left+mr.width*.5,y1=mr.top+mr.height*.9;
- // End the stream in the middle of the input, making the slime visibly coat the bar.
- const x2=br.left+br.width*.5,y2=br.top+br.height*.16;
- const left=br.left-5,right=br.right+5,top=br.top+br.height*.04;
- svg.setAttribute("viewBox","0 0 "+w+" "+h);
+ const x1=sx(mr.left+mr.width*.5),y1=sy(mr.top+mr.height*.5);
+ // Finish at the center of the text field so the slime lands ON the bar.
+ const x2=sx(br.left+br.width*.5),y2=sy(br.top+br.height*.5);
+ const left=sx(br.left-5),right=sx(br.right+5),top=sy(br.top+br.height*.32);
+ svg.setAttribute("viewBox","0 0 "+Math.max(1,sr.width)+" "+Math.max(1,sr.height));
  const stream=$("slimeStream"),highlight=$("slimeHighlight");
  const curve="M "+x1+" "+y1+" C "+(x1-8)+" "+(y1+55)+" "+(x2+22)+" "+(y2-85)+" "+x2+" "+y2;
  const shine="M "+(x1-3)+" "+(y1+5)+" C "+(x1-5)+" "+(y1+60)+" "+(x2+13)+" "+(y2-83)+" "+(x2+2)+" "+(y2-2);
@@ -270,9 +272,9 @@ function updateDroolGeometry(animate=false){
  stream.style.transition="none";highlight.style.transition="none";
  stream.style.strokeDasharray=length;stream.style.strokeDashoffset=length;
  highlight.style.strokeDasharray=shineLength;highlight.style.strokeDashoffset=shineLength;
- // A broad puddle sits ON TOP OF the input, not underneath its lower edge.
+ // The slime puddle is centered over the input field itself.
  $("slimePool").setAttribute("d","M "+left+" "+top+" Q "+(left+18)+" "+(top-8)+" "+(left+38)+" "+top+" H "+(right-38)+" Q "+(right-18)+" "+(top-8)+" "+right+" "+top+" L "+right+" "+(top+24)+" Q "+(right-14)+" "+(top+31)+" "+(right-23)+" "+(top+22)+" L "+(right-34)+" "+(top+14)+" H "+(left+34)+" L "+(left+23)+" "+(top+23)+" Q "+(left+12)+" "+(top+31)+" "+left+" "+(top+24)+"Z");
- const drips=$("slimeDrips");drips.setAttribute("transform","translate(0 "+(top+20)+")");
+ const drips=$("slimeDrips");drips.setAttribute("transform","translate(0 "+(top+15)+")");
  const paths=drips.querySelectorAll("path");
  const positions=[left+5,(left+right)/2,right-5];
  paths.forEach((p,i)=>{const x=positions[i],dropY=i===1?48:38;p.setAttribute("d","M "+(x-6)+" 0 Q "+(x-11)+" "+(dropY*.55)+" "+(x-3)+" "+dropY+" Q "+x+" "+(dropY+12)+" "+(x+5)+" "+dropY+" Q "+(x+12)+" "+(dropY*.55)+" "+(x+6)+" 0Z");});
