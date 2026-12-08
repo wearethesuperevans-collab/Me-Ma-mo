@@ -69,17 +69,19 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
 .message.user{background:rgba(230,255,224,.055);border:1px solid rgba(230,255,224,.1);border-right:2px solid #d9f9ce;color:#fff}
 .label{display:block;font:8px ui-monospace,monospace;letter-spacing:2px;color:#91bc80;margin-bottom:5px}
 .user .label{color:#c4d9bd}
-.droolFX{position:fixed;inset:0;width:100vw;height:100vh;z-index:4;pointer-events:none;opacity:0;overflow:visible;filter:drop-shadow(0 0 9px rgba(157,255,94,.7));transition:opacity .2s}
+.droolFX{position:fixed;inset:0;width:100vw;height:100vh;z-index:4;pointer-events:none;opacity:0;overflow:visible;filter:drop-shadow(0 0 9px rgba(157,255,94,.7));transition:opacity .18s}
 .droolFX svg{width:100%;height:100%;overflow:visible}
-.droolFX .slimeStream{fill:none;stroke:#b9ff72;stroke-width:19;stroke-linecap:round;stroke-linejoin:round}
-.droolFX .slimeHighlight{fill:none;stroke:#e7ffbd;stroke-width:4;stroke-linecap:round;opacity:.8}
-.droolFX .slimePool{fill:#b9ff72;stroke:#e7ffbd;stroke-width:2}
-.droolFX .drip{transform-box:fill-box;transform-origin:top;animation:slimeDrip .8s ease-in-out infinite alternate}
+.droolFX .slimeStream{fill:none;stroke:#b9ff72;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.35s cubic-bezier(.2,.65,.35,1)}
+.droolFX .slimeHighlight{fill:none;stroke:#e7ffbd;stroke-width:3;stroke-linecap:round;opacity:.82;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.35s cubic-bezier(.2,.65,.35,1)}
+.droolFX .slimePool{fill:#b9ff72;stroke:#e7ffbd;stroke-width:2;opacity:0;transition:opacity .25s}
+.droolFX .drip{transform-box:fill-box;transform-origin:top;opacity:0}
 .droolFX .drip.d2{animation-delay:-.4s}.droolFX .drip.d3{animation-delay:-.2s}
 #app.drooling .droolFX{opacity:1}
-#app.drooling .droolFX .slimeStream{animation:streamWobble .55s ease-in-out infinite alternate}
-@keyframes slimeDrip{from{transform:scaleY(.7)}to{transform:scaleY(1.35)}}
-@keyframes streamWobble{from{stroke-width:17}to{stroke-width:22}}
+#app.drooling.drool-landed .droolFX .slimeStream{animation:streamWobble .55s ease-in-out infinite alternate}
+#app.drooling.drool-landed .droolFX .slimePool{opacity:1}
+#app.drooling.drool-landed .droolFX .drip{opacity:1;animation:slimeDrip .8s ease-in-out infinite alternate}
+@keyframes slimeDrip{from{transform:scaleY(.65)}to{transform:scaleY(1.35)}}
+@keyframes streamWobble{from{stroke-width:12}to{stroke-width:16}}
 .composer{padding:10px 0 max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(2,7,3,.2),rgba(2,7,3,.96) 25%)}
 .inputRow{display:flex;gap:8px;max-width:820px;margin:auto}
 #prompt{flex:1;min-width:0;height:49px;border:1px solid rgba(156,255,101,.3);border-radius:12px;background:rgba(7,17,8,.94);color:#f0ffeb;padding:0 14px;font-size:16px;outline:none;box-shadow:inset 0 0 18px rgba(156,255,101,.025)}
@@ -105,6 +107,18 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
  <div class="brand"><div class="brandMark">✦</div><div><div class="brandName">ME MA MO</div><div class="brandSub">EXTRATERRESTRIAL INTELLIGENCE</div></div></div>
  <div class="right"><div class="status"><i></i><span id="statusText">ALIEN SYSTEM ONLINE</span></div><button class="iconBtn" id="menuBtn" aria-label="Commands">☰</button></div>
 </header>
+  <div class="droolFX" id="droolFX" aria-hidden="true">
+   <svg id="droolSvg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+    <path id="slimeStream" class="slimeStream"/>
+    <path id="slimeHighlight" class="slimeHighlight"/>
+    <path id="slimePool" class="slimePool"/>
+    <g id="slimeDrips">
+     <path class="slimePool drip" d="M100 100 Q94 135 100 170 Q105 185 111 170 Q117 135 111 100Z"/>
+     <path class="slimePool drip d2" d="M500 100 Q494 145 500 190 Q505 205 511 190 Q517 145 511 100Z"/>
+     <path class="slimePool drip d3" d="M900 100 Q894 135 900 170 Q905 185 911 170 Q917 135 911 100Z"/>
+    </g>
+   </svg>
+  </div>
 <div id="menu">
  <h3>ME MA MO // COMMAND DATABASE</h3>
  <div class="cmd"><strong>status</strong> — Check system status</div>
@@ -164,18 +178,6 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
  </section>
  <section class="chat" id="chat" aria-live="polite"></section>
  <section class="composer">
-  <div class="droolFX" id="droolFX" aria-hidden="true">
-   <svg id="droolSvg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
-    <path id="slimeStream" class="slimeStream"/>
-    <path id="slimeHighlight" class="slimeHighlight"/>
-    <path id="slimePool" class="slimePool"/>
-    <g id="slimeDrips">
-     <path class="slimePool drip" d="M100 100 Q94 135 100 170 Q105 185 111 170 Q117 135 111 100Z"/>
-     <path class="slimePool drip d2" d="M500 100 Q494 145 500 190 Q505 205 511 190 Q517 145 511 100Z"/>
-     <path class="slimePool drip d3" d="M900 100 Q894 135 900 170 Q905 185 911 170 Q917 135 911 100Z"/>
-    </g>
-   </svg>
-  </div>
   <div class="inputRow"><input id="prompt" autocomplete="off" placeholder="Talk to the alien..." aria-label="Message Me Ma Mo"><button id="send">SEND</button></div>
   <div class="footnote">SECURE LOCAL SESSION // TEXT INTERFACE</div>
  </section>
@@ -238,33 +240,53 @@ function detectMood(text){
  if(has(/\b(hi|hello|hey|hiya|good morning|good afternoon|good evening)\b/))return "happy";
  return "neutral";
 }
-let droolActive=false;
-function updateDroolGeometry(){
+let droolActive=false,droolLandTimer=null;
+function updateDroolGeometry(animate=false){
  if(!droolActive)return;
  const svg=$("droolSvg"),head=$("alienHead"),bar=$("prompt");
  if(!svg||!head||!bar)return;
  const w=innerWidth,h=innerHeight,hr=head.getBoundingClientRect(),br=bar.getBoundingClientRect();
- const x1=hr.left+hr.width*.5,y1=hr.top+hr.height*.835;
- const x2=br.left+br.width*.5,y2=br.top+5;
- const left=br.left-38,right=br.right+38,top=br.top-7;
+ // Mouth position follows the actual SVG mouth at y=224 in its 270-unit viewBox.
+ const x1=hr.left+hr.width*.5,y1=hr.top+hr.height*(224/270);
+ // The slime lands directly on the input's upper surface, not above or beside it.
+ const x2=br.left+br.width*.5,y2=br.top+3;
+ const left=br.left+2,right=br.right-2,top=br.top+2;
  svg.setAttribute("viewBox","0 0 "+w+" "+h);
- $("slimeStream").setAttribute("d","M "+x1+" "+y1+" C "+(x1-12)+" "+(y1+45)+" "+(x2+18)+" "+(y2-75)+" "+x2+" "+y2);
- $("slimeHighlight").setAttribute("d","M "+(x1-4)+" "+(y1+5)+" C "+(x1-8)+" "+(y1+48)+" "+(x2+12)+" "+(y2-78)+" "+(x2+2)+" "+(y2-3));
- $("slimePool").setAttribute("d","M "+left+" "+top+" Q "+(left+20)+" "+(top-10)+" "+(left+42)+" "+top+" H "+(right-42)+" Q "+(right-20)+" "+(top-10)+" "+right+" "+top+" L "+right+" "+(top+17)+" Q "+(right-12)+" "+(top+25)+" "+(right-19)+" "+(top+43)+" Q "+(right-28)+" "+(top+54)+" "+(right-35)+" "+(top+37)+" L "+(right-43)+" "+(top+17)+" H "+(left+43)+" Q "+(left+32)+" "+(top+29)+" "+(left+24)+" "+(top+47)+" Q "+(left+13)+" "+(top+59)+" "+(left+7)+" "+(top+37)+" L "+left+" "+(top+17)+"Z");
- const drips=$("slimeDrips");
- drips.setAttribute("transform","translate(0 "+(top+12)+")");
+ const stream=$("slimeStream"),highlight=$("slimeHighlight");
+ const curve="M "+x1+" "+(y1+1)+" C "+(x1-8)+" "+(y1+55)+" "+(x2+22)+" "+(y2-85)+" "+x2+" "+y2;
+ const shine="M "+(x1-3)+" "+(y1+5)+" C "+(x1-5)+" "+(y1+60)+" "+(x2+13)+" "+(y2-83)+" "+(x2+2)+" "+(y2-2);
+ stream.setAttribute("d",curve);highlight.setAttribute("d",shine);
+ const length=stream.getTotalLength();
+ stream.style.transition="none";highlight.style.transition="none";
+ stream.style.strokeDasharray=length;stream.style.strokeDashoffset=length;
+ const shineLength=highlight.getTotalLength();
+ highlight.style.strokeDasharray=shineLength;highlight.style.strokeDashoffset=shineLength;
+ // The puddle sits across the actual input field, with little drops falling off both ends.
+ $("slimePool").setAttribute("d","M "+left+" "+top+" Q "+(left+18)+" "+(top-7)+" "+(left+35)+" "+top+" H "+(right-35)+" Q "+(right-18)+" "+(top-7)+" "+right+" "+top+" L "+right+" "+(top+12)+" Q "+(right-10)+" "+(top+20)+" "+(right-17)+" "+(top+34)+" Q "+(right-27)+" "+(top+48)+" "+(right-34)+" "+(top+30)+" L "+(right-40)+" "+(top+13)+" H "+(left+40)+" Q "+(left+30)+" "+(top+25)+" "+(left+23)+" "+(top+39)+" Q "+(left+13)+" "+(top+51)+" "+(left+6)+" "+(top+31)+" L "+left+" "+(top+12)+"Z");
+ const drips=$("slimeDrips");drips.setAttribute("transform","translate(0 "+(top+8)+")");
  const paths=drips.querySelectorAll("path");
- const positions=[left+(right-left)*.2,(left+right)/2,left+(right-left)*.8];
- paths.forEach((p,i)=>{const x=positions[i];p.setAttribute("d","M "+(x-7)+" 0 Q "+(x-13)+" 38 "+(x-5)+" 67 Q "+x+" 82 "+(x+6)+" 67 Q "+(x+13)+" 37 "+(x+7)+" 0Z");});
+ const positions=[left+5,(left+right)/2,right-5];
+ paths.forEach((p,i)=>{const x=positions[i],dropY=i===1?58:47;p.setAttribute("d","M "+(x-6)+" 0 Q "+(x-11)+" "+(dropY*.55)+" "+(x-3)+" "+dropY+" Q "+x+" "+(dropY+12)+" "+(x+5)+" "+dropY+" Q "+(x+12)+" "+(dropY*.55)+" "+(x+6)+" 0Z");});
+ if(animate){
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   stream.style.transition="stroke-dashoffset 1.35s cubic-bezier(.2,.65,.35,1)";
+   highlight.style.transition="stroke-dashoffset 1.35s cubic-bezier(.2,.65,.35,1)";
+   stream.style.strokeDashoffset="0";highlight.style.strokeDashoffset="0";
+  }));
+ }
 }
 function triggerDrool(){
+ if(droolActive)return;
  droolActive=true;
  $("app").classList.add("drooling");
- updateDroolGeometry();
+ $("app").classList.remove("drool-landed");
+ updateDroolGeometry(true);
+ clearTimeout(droolLandTimer);
+ droolLandTimer=setTimeout(()=>{if(droolActive)$("app").classList.add("drool-landed");},1380);
 }
 function stopDrool(){
- droolActive=false;
- $("app").classList.remove("drooling");
+ droolActive=false;clearTimeout(droolLandTimer);
+ $("app").classList.remove("drooling","drool-landed");
 }
 function mentionsForbiddenSnacks(text){
  return /\b(?:tacos?|uranium|radiation|boogers?)\b|\bnuclear\s+waste\b/i.test(text);
