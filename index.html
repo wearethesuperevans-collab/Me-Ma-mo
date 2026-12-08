@@ -312,13 +312,13 @@ function mentionsForbiddenSnacks(text){
 }
 function cleanBeebusReply(value){
  return String(value)
-  .replace(/[\\p{Extended_Pictographic}\\uFE0F\\u200D]/gu,"")
-  .replace(/\\bmessage\\b/gi,"message")
-  .replace(/my brain/gi,"brain")
-  .replace(/my brain/gi,"brain")
+  .replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,"")
+  .replace(/\btransmission\b/gi,"message")
+  .replace(/information portal/gi,"my brain")
+  .replace(/knowledge link/gi,"my brain")
   .replace(/system status/gi,"how I'm doing")
   .replace(/good vibes detected/gi,"that's great")
-  .replace(/\\s{2,}/g," ")
+  .replace(/\s{2,}/g," ")
   .trim();
 }
 function addMessage(text,who="bot"){
