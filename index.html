@@ -325,7 +325,7 @@ async function answer(original){
  const eq=simpleMath(q);if(eq!==null)return "I did the number magic! The answer is "+eq+".";
  if(/^(search|look up|google|find online)\s+/i.test(q)){
   const topic=q.replace(/^(search|look up|google|find online)\s+/i,"").trim();
-  const result=await searchTopic(topic);return result||( "My web-search connection is unavailable right now. Try again in a little while.");
+  const result=await searchTopic(topic);return result||"Uh-oh. My web portal just tripped over a space pebble. 🪨 The search didn't load, so I won't pretend I found anything. Try that search again in a moment!";
  }
  // Small talk and common everyday phrases should never trigger a web search.
  if(/^(i am |i'm |im )(happy|sad|tired|hungry|scared|excited|bored|confused|angry|upset)/i.test(low))
@@ -339,12 +339,21 @@ async function answer(original){
  if(!casualHow&&(asksForFresh||factualQuestion||isQuestion)){
   const result=await searchTopic(q);
   if(result)return short?result.slice(0,900):result;
-  return "I couldn't reach my web-search connection just now. I don't want to make up an answer. Try again in a moment!";
+  return "BLORP. My web portal just made a sad trombone noise. 🎺 I couldn't load the search, and I refuse to invent Earth facts. Try again in a moment!";
  }
  if(/^(ok|okay|cool|nice|wow|got it|understood)$/i.test(low))return "Okey dokey. I'm here. Probably upside down, but here.";
  // Choose a goofy response that matches the subject of the message.
   const contextual=contextualReply(q);if(contextual)return contextual;
-  return "I hear you! My antennae are tuned in. Give me one more detail so I can understand the Earth situation. 👽";
+  return [
+   "BLORP?! My brain just slipped on a banana-shaped asteroid. 🍌 Anyway, continue!",
+   "I have processed your transmission. The result is... BEEP. I forgot what I was doing. 👽",
+   "Interesting! I am nodding very wisely. Nobody tell them I have no idea why. 🫡",
+   "My antennae are doing the cha-cha. That is my way of saying: tell me more!",
+   "SPACE GOBLIN THOUGHT: that is a very Earth thing to say. I respect it.",
+   "Hold on. A tiny alien is running around inside my head looking for the right response. 🏃",
+   "I understood approximately 73% of that. The other 27% has escaped into orbit.",
+   "That information has been delivered to the Department of Wiggly Thoughts. They are investigating."
+  ][Math.floor(Math.random()*8)];
 }
 async function sendMessage(){
  if(busy)return;const q=promptBox.value.trim();if(!q)return;busy=true;send.disabled=true;promptBox.value="";addMessage(q,"user");memory.lastQuestion=q;
