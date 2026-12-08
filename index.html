@@ -174,17 +174,17 @@ function setAlienMood(mood){
 function detectMood(text){
  const s=text.toLowerCase();
  // Insults aimed at Me Ma Mo trigger a sad expression.
- if(/\\b(you|u|me ma mo|alien|stupid|dumb|ugly|idiot|shut up|hate you|you suck|worthless)\\b/.test(s) &&
-    /\\b(you are|you're|ur|you|u|me ma mo|alien|stupid|dumb|ugly|idiot|shut up|hate you|you suck|worthless)\\b/.test(s) &&
-    /\\b(stupid|dumb|ugly|idiot|shut up|hate|suck|worthless|annoying|loser|bad bot)\\b/.test(s)) return "sad";
- if(/\\b(love you|you're awesome|you are awesome|good job|well done|you're cool|you are cool|thanks|thank you|you're funny|you are funny)\\b/.test(s))return "happy";
- if(/\\b(awesome|amazing|can't wait|so excited|lets go|let's go|yay|woohoo)\\b/.test(s))return "excited";
- if(/\\b(what\?\?|seriously\?|no way|for real\?|whoa|wow|omg|oh my gosh)\\b/.test(s))return "surprised";
- if(/\\b(angry|mad|furious|annoyed)\\b/.test(s))return "angry";
- if(/\\b(confused|what do you mean|huh|i don't get it|dont get it)\\b/.test(s))return "confused";
- if(/\\b(tired|sleepy|going to bed|good night)\\b/.test(s))return "sleepy";
- if(/\\b(sad|upset|lonely|bad day|feeling down|hurt)\\b/.test(s))return "sad";
- if(/\\b(hi|hello|hey|good morning)\\b/.test(s))return "happy";
+ if(/\b(you|u|me ma mo|alien|stupid|dumb|ugly|idiot|shut up|hate you|you suck|worthless)\b/.test(s) &&
+    /\b(you are|you're|ur|you|u|me ma mo|alien|stupid|dumb|ugly|idiot|shut up|hate you|you suck|worthless)\b/.test(s) &&
+    /\b(stupid|dumb|ugly|idiot|shut up|hate|suck|worthless|annoying|loser|bad bot|mean|rude|go away)\b/.test(s)) return "sad";
+ if(/\b(love you|you're awesome|you are awesome|good job|well done|you're cool|you are cool|thanks|thank you|you're funny|you are funny)\b/.test(s))return "happy";
+ if(/\b(awesome|amazing|can't wait|so excited|lets go|let's go|yay|woohoo)\b/.test(s))return "excited";
+ if(/\b(what\?\?|seriously\?|no way|for real\?|whoa|wow|omg|oh my gosh)\b/.test(s))return "surprised";
+ if(/\b(angry|mad|furious|annoyed)\b/.test(s))return "angry";
+ if(/\b(confused|what do you mean|huh|i don't get it|dont get it)\b/.test(s))return "confused";
+ if(/\b(tired|sleepy|going to bed|good night)\b/.test(s))return "sleepy";
+ if(/\b(sad|upset|lonely|bad day|feeling down|hurt)\b/.test(s))return "sad";
+ if(/\b(hi|hello|hey|good morning)\b/.test(s))return "happy";
  return "neutral";
 }
 function addMessage(text,who="bot"){
