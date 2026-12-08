@@ -69,6 +69,19 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
 .message.user{background:rgba(230,255,224,.055);border:1px solid rgba(230,255,224,.1);border-right:2px solid #d9f9ce;color:#fff}
 .label{display:block;font:8px ui-monospace,monospace;letter-spacing:2px;color:#91bc80;margin-bottom:5px}
 .user .label{color:#c4d9bd}
+.composer{position:relative;isolation:isolate}
+.inputRow{position:relative;z-index:2}
+.droolFX{position:absolute;z-index:4;pointer-events:none;left:-38px;top:-19px;width:calc(100% + 76px);height:112px;opacity:0;overflow:visible;filter:drop-shadow(0 0 9px rgba(157,255,94,.65));transform:translateY(-15px);transition:opacity .18s,transform .3s}
+.droolFX svg{width:100%;height:100%;overflow:visible}
+.droolFX .slimeSheet{fill:#b9ff72;stroke:#e2ffad;stroke-width:2}
+.droolFX .slimeShine{fill:none;stroke:rgba(255,255,220,.8);stroke-width:3;stroke-linecap:round}
+.droolFX .drip{transform-box:fill-box;transform-origin:top;animation:slimeDrip 1.15s ease-in infinite alternate}
+.droolFX .drip.d2{animation-delay:-.55s}.droolFX .drip.d3{animation-delay:-.25s}
+#app.drooling .droolFX{opacity:1;transform:translateY(0);animation:slimeWobble .7s ease-in-out infinite alternate}
+#app.drooling .droolFX .drip{animation-duration:.72s}
+@keyframes slimeDrip{from{transform:scaleY(.65)}to{transform:scaleY(1.35)}}
+@keyframes slimeWobble{from{translate:0 0}to{translate:0 3px}}
+@media(max-width:520px){.droolFX{left:-25px;width:calc(100% + 50px);height:104px}}
 .composer{padding:10px 0 max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(2,7,3,.2),rgba(2,7,3,.96) 25%)}
 .inputRow{display:flex;gap:8px;max-width:820px;margin:auto}
 #prompt{flex:1;min-width:0;height:49px;border:1px solid rgba(156,255,101,.3);border-radius:12px;background:rgba(7,17,8,.94);color:#f0ffeb;padding:0 14px;font-size:16px;outline:none;box-shadow:inset 0 0 18px rgba(156,255,101,.025)}
@@ -153,6 +166,15 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
  </section>
  <section class="chat" id="chat" aria-live="polite"></section>
  <section class="composer">
+  <div class="droolFX" id="droolFX" aria-hidden="true">
+   <svg viewBox="0 0 1000 150" preserveAspectRatio="none">
+    <path class="slimeSheet" d="M0 0 H1000 V24 Q970 27 955 53 Q940 78 926 38 Q914 8 899 48 Q882 96 864 43 Q847 8 831 42 Q810 88 793 40 Q775 8 758 48 Q741 91 724 39 Q707 5 690 44 Q673 87 655 38 Q637 4 620 43 Q601 92 584 38 Q567 7 550 43 Q531 88 514 38 Q497 6 480 43 Q461 92 444 38 Q427 7 410 43 Q391 89 374 38 Q357 6 340 43 Q321 91 304 38 Q287 7 270 43 Q251 90 234 38 Q217 7 200 43 Q181 88 164 38 Q147 7 130 43 Q111 91 94 38 Q77 7 60 43 Q41 87 24 38 Q12 18 0 25Z"/>
+    <path class="slimeShine" d="M18 9 H245 M310 9 H430 M520 9 H650 M742 9 H850 M912 9 H980"/>
+    <g class="drip"><path class="slimeSheet" d="M125 28 Q119 66 124 96 Q128 113 137 96 Q145 68 139 28Z"/></g>
+    <g class="drip d2"><path class="slimeSheet" d="M492 27 Q484 72 490 116 Q494 133 503 116 Q511 73 505 27Z"/></g>
+    <g class="drip d3"><path class="slimeSheet" d="M865 27 Q858 64 863 99 Q867 116 876 99 Q884 65 878 27Z"/></g>
+   </svg>
+  </div>
   <div class="inputRow"><input id="prompt" autocomplete="off" placeholder="Talk to the alien..." aria-label="Message Me Ma Mo"><button id="send">SEND</button></div>
   <div class="footnote">SECURE LOCAL SESSION // TEXT INTERFACE</div>
  </section>
@@ -214,6 +236,16 @@ function detectMood(text){
  if(/[!?]{2,}/.test(text))return "surprised";
  if(has(/\b(hi|hello|hey|hiya|good morning|good afternoon|good evening)\b/))return "happy";
  return "neutral";
+}
+let droolTimer=null;
+function triggerDrool(){
+ const app=$("app");
+ app.classList.add("drooling");
+ if(droolTimer)clearTimeout(droolTimer);
+ droolTimer=setTimeout(()=>app.classList.remove("drooling"),5200);
+}
+function mentionsForbiddenSnacks(text){
+ return /\b(?:tacos?|uranium|radiation|boogers?)\b|\bnuclear\s+waste\b/i.test(text);
 }
 function addMessage(text,who="bot"){
  const el=document.createElement("div");el.className="message "+(who==="user"?"user":"bot");
@@ -356,7 +388,7 @@ async function answer(original){
   ][Math.floor(Math.random()*8)];
 }
 async function sendMessage(){
- if(busy)return;const q=promptBox.value.trim();if(!q)return;busy=true;send.disabled=true;promptBox.value="";addMessage(q,"user");memory.lastQuestion=q;
+ if(busy)return;const q=promptBox.value.trim();if(!q)return;busy=true;send.disabled=true;promptBox.value="";addMessage(q,"user");memory.lastQuestion=q;if(mentionsForbiddenSnacks(q))triggerDrool();
  try{setAlienMood(detectMood(q));const a=await answer(q);memory.lastAnswer=a;addMessage(a,"bot");}
  catch(e){console.error(e);addMessage("My knowledge link had a temporary interruption. Please try that again.");}
  finally{busy=false;send.disabled=false;promptBox.focus();}
