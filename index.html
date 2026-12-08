@@ -28,7 +28,7 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
 .hero:before,.hero:after{content:"";position:absolute;width:min(78vw,430px);height:min(78vw,430px);border:1px solid rgba(156,255,101,.12);border-radius:50%;box-shadow:0 0 40px rgba(156,255,101,.035),inset 0 0 40px rgba(156,255,101,.025)}
 .hero:after{width:min(60vw,330px);height:min(60vw,330px);border-style:dashed;animation:orbit 48s linear infinite}
 .scanline{position:absolute;left:10%;right:10%;height:1px;top:50%;background:linear-gradient(90deg,transparent,rgba(156,255,101,.32),transparent);filter:drop-shadow(0 0 5px var(--green))}
-.alien{position:relative;width:220px;height:270px;z-index:2;filter:drop-shadow(0 0 20px rgba(116,255,82,.22));animation:float 5s ease-in-out infinite}
+.alien{position:relative;width:220px;height:220px;z-index:2;filter:drop-shadow(0 0 20px rgba(116,255,82,.22));animation:float 5s ease-in-out infinite}
 .alien svg{width:100%;height:100%;overflow:visible}
 .alienGlow{position:absolute;inset:25% 10% 4%;border-radius:50%;background:rgba(111,255,73,.12);filter:blur(28px);z-index:-1}
 .heroLabel{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:9px ui-monospace,monospace;letter-spacing:3px;color:#89b97a}
@@ -57,7 +57,7 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes orbit{to{transform:rotate(360deg)}}
 @keyframes arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:520px){.alien{width:205px;height:250px}.topbar{height:58px;flex-basis:58px;padding:0 11px}.brandName{font-size:13px;letter-spacing:2.7px}.status{font-size:7px;letter-spacing:.8px}.hero{height:clamp(190px,31vh,245px)}.alien{width:164px;height:180px}.readouts{font-size:7px}.readouts b{font-size:8px}.message{font-size:13px;padding:11px 12px}main{padding:0 10px}}
+@media(max-width:520px){.alien{width:164px;height:185px}.topbar{height:58px;flex-basis:58px;padding:0 11px}.brandName{font-size:13px;letter-spacing:2.7px}.status{font-size:7px;letter-spacing:.8px}.hero{height:clamp(190px,31vh,245px)}.alien{width:164px;height:180px}.readouts{font-size:7px}.readouts b{font-size:8px}.message{font-size:13px;padding:11px 12px}main{padding:0 10px}}
 </style>
 </head>
 <body>
@@ -86,7 +86,7 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
   <div class="scanline"></div>
   <div class="alien">
    <div class="alienGlow"></div>
-   <svg viewBox="0 0 300 360" role="img" aria-label="IKEA AFTONSPARV-inspired green plush alien with round head, antennae, black eyes with white dots, small mouth, arms and legs">
+   <svg viewBox="0 0 300 270" role="img" aria-label="IKEA AFTONSPARV-inspired green plush alien head with antennae, black eyes with white spots, and a tiny mouth">
     <defs>
      <radialGradient id="plushGreen" cx="38%" cy="24%" r="78%"><stop stop-color="#36b96e"/><stop offset=".58" stop-color="#159653"/><stop offset="1" stop-color="#08723f"/></radialGradient>
      <linearGradient id="limbGreen" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#29ad64"/><stop offset="1" stop-color="#087440"/></linearGradient>
@@ -99,10 +99,7 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
     <path d="M207 89 Q231 48 245 24" fill="none" stroke="#20a65d" stroke-width="12" stroke-linecap="round"/>
     <circle cx="51" cy="19" r="16" fill="#168b4c"/><circle cx="51" cy="19" r="9" fill="#e9e8dc"/>
     <circle cx="249" cy="19" r="16" fill="#168b4c"/><circle cx="249" cy="19" r="9" fill="#101b45"/>
-    <!-- little plush body, arms and legs -->
-    <path d="M111 228 Q75 227 50 255 Q35 274 18 278 Q4 280 8 294 Q13 309 34 305 Q69 299 101 280 L199 280 Q231 299 266 305 Q287 309 292 294 Q296 280 282 278 Q265 274 250 255 Q225 227 189 228Z" fill="url(#limbGreen)" filter="url(#softPlush)"/>
-    <path d="M111 246 Q91 270 96 310 L99 337 Q102 350 132 350 Q150 350 151 335 L153 282 L147 245Z" fill="url(#limbGreen)" filter="url(#softPlush)"/>
-    <path d="M153 245 L147 282 L149 335 Q150 350 168 350 Q198 350 201 337 L204 310 Q209 270 189 246Z" fill="url(#limbGreen)" filter="url(#softPlush)"/>
+    <!-- Head-only design: no torso, arms, or legs -->
     <!-- oversized, wide plush head -->
     <path d="M150 70 C91 70 42 94 34 147 C27 203 73 246 150 249 C227 246 273 203 266 147 C258 94 209 70 150 70Z" fill="url(#plushGreen)" stroke="#087b45" stroke-width="3" filter="url(#softPlush)"/>
     <!-- black embroidered eye patches with two pale spots each -->
@@ -115,9 +112,9 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
     <!-- little pale embroidered marks on the hands -->
     <ellipse cx="19" cy="291" rx="4" ry="7" fill="#d8e8d4" transform="rotate(-35 19 291)"/>
     <ellipse cx="281" cy="291" rx="4" ry="7" fill="#d8e8d4" transform="rotate(35 281 291)"/>
-   </svg>>
+   </svg>
   </div>
-  <div class="heroLabel"><span>✦</span> HI. I LIVE HERE NOW. <span>✦</span></div>
+  <div class="heroLabel"><span>✦</span> JUST A FLOATING ALIEN HEAD. <span>✦</span></div>
  </section>
  <section class="chat" id="chat" aria-live="polite"></section>
  <section class="composer">
