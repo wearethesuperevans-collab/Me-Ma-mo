@@ -172,19 +172,32 @@ function setAlienMood(mood){
  if(readout)readout.textContent=names[mood]||"CURIOUS";
 }
 function detectMood(text){
- const s=text.toLowerCase();
- // Insults aimed at Me Ma Mo trigger a sad expression.
- if(/\b(you|u|me ma mo|alien|stupid|dumb|ugly|idiot|shut up|hate you|you suck|worthless)\b/.test(s) &&
-    /\b(you are|you're|ur|you|u|me ma mo|alien|stupid|dumb|ugly|idiot|shut up|hate you|you suck|worthless)\b/.test(s) &&
-    /\b(stupid|dumb|ugly|idiot|shut up|hate|suck|worthless|annoying|loser|bad bot|mean|rude|go away)\b/.test(s)) return "sad";
- if(/\b(love you|you're awesome|you are awesome|good job|well done|you're cool|you are cool|thanks|thank you|you're funny|you are funny)\b/.test(s))return "happy";
- if(/\b(awesome|amazing|can't wait|so excited|lets go|let's go|yay|woohoo)\b/.test(s))return "excited";
- if(/\b(what\?\?|seriously\?|no way|for real\?|whoa|wow|omg|oh my gosh)\b/.test(s))return "surprised";
- if(/\b(angry|mad|furious|annoyed)\b/.test(s))return "angry";
- if(/\b(confused|what do you mean|huh|i don't get it|dont get it)\b/.test(s))return "confused";
- if(/\b(tired|sleepy|going to bed|good night)\b/.test(s))return "sleepy";
- if(/\b(sad|upset|lonely|bad day|feeling down|hurt)\b/.test(s))return "sad";
- if(/\b(hi|hello|hey|good morning)\b/.test(s))return "happy";
+ const s=text.toLowerCase()
+  .replace(/[’]/g,"'")
+  .replace(/[^a-z0-9'!?\s]/g," ")
+  .replace(/\s+/g," ").trim();
+ const has=(pattern)=>pattern.test(s);
+ const negated=(word)=>new RegExp("\\b(?:not|never|isn't|aren't|wasn't|don't|dont|hardly)\\s+(?:really\\s+)?"+word+"\\b","i").test(s);
+ const aimedAtAlien=has(/\b(you|you're|you are|ur|u|me ma mo|this bot|this alien)\b/);
+ // A broad vocabulary and sentence-pattern check, rather than a handful of exact sentences.
+ if(aimedAtAlien && has(/\b(stupid|dumb|idiot|moron|ugly|annoying|useless|trash|garbage|pathetic|worthless|loser|boring|shut up|hate|suck|bad|terrible|awful|weird)\b/))
+  return "sad";
+ if(has(/\b(crying|heartbroken|devastated|miserable|depressed|lonely|left out|rejected|miss them|miss you|had a bad day|feel awful|feeling awful|feel terrible|feeling terrible|sad|upset|hurt|disappointed|down|gloomy|unhappy|worried|scared|afraid|nervous)\b/) && !negated("sad"))
+  return "sad";
+ if(has(/\b(furious|pissed|irritated|frustrated|annoyed|mad|angry|rage|fed up|can't stand|cannot stand)\b/) && !negated("angry"))
+  return "angry";
+ if(has(/\b(confused|confusing|lost|don't understand|dont understand|doesn't make sense|doesnt make sense|what do you mean|huh|how come|why is that)\b/))
+  return "confused";
+ if(has(/\b(shocked|shocking|unbelievable|unexpected|no way|seriously|for real|what the heck|what the|omg|oh my gosh|whoa|wow|surprised|surprise)\b/) || /[!?]{2,}/.test(text))
+  return "surprised";
+ if(has(/\b(exhausted|sleepy|sleep|tired|worn out|need a nap|going to bed|good night|bedtime)\b/))
+  return "sleepy";
+ if(has(/\b(ecstatic|thrilled|can't wait|cannot wait|super excited|so excited|hyped|pumped|let's go|lets go|woohoo|yesss|yay|amazing news)\b/))
+  return "excited";
+ if(has(/\b(happy|glad|grateful|thankful|proud|love|lovely|kind|sweet|awesome|great|fantastic|wonderful|brilliant|nice|good job|well done|appreciate|thanks|thank you|you're the best|you are the best|funny)\b/) && !negated("happy"))
+  return "happy";
+ if(has(/\b(hi|hello|hey|hiya|good morning|good afternoon|good evening)\b/))
+  return "happy";
  return "neutral";
 }
 function addMessage(text,who="bot"){
