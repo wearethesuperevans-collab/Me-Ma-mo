@@ -251,40 +251,43 @@ function detectMood(text){
 let droolActive=false,droolLandTimer=null;
 function updateDroolGeometry(animate=false){
  if(!droolActive)return;
- const svg=$("droolSvg"),head=$("alienHead"),bar=$("prompt");
- if(!svg||!head||!bar)return;
- const br=bar.getBoundingClientRect(),sr=svg.getBoundingClientRect();
- // Convert real screen positions into this fixed SVG's own coordinate space.
+ const svg=$("droolSvg"),head=$("alienHead"),bar=$("prompt"),fx=$("droolFX");
+ if(!svg||!head||!bar||!fx)return;
+ const sr=fx.getBoundingClientRect(),br=bar.getBoundingClientRect();
  const sx=x=>x-sr.left,sy=y=>y-sr.top;
- // Start at the CENTER of the mouth, not below its lower edge.
+ // Measure the actual rendered mouth after responsive SVG scaling.
  const mouth=head.querySelector(".droolMouth");
- const mr=mouth?mouth.getBoundingClientRect():head.getBoundingClientRect();
- const x1=sx(mr.left+mr.width*.5),y1=sy(mr.top+mr.height*.5);
- // Finish at the center of the text field so the slime lands ON the bar.
- const x2=sx(br.left+br.width*.5),y2=sy(br.top+br.height*.5);
- const left=sx(br.left-5),right=sx(br.right+5),top=sy(br.top+br.height*.32);
+ if(!mouth)return;
+ const mr=mouth.getBoundingClientRect();
+ const x1=sx(mr.left+mr.width/2),y1=sy(mr.top+mr.height/2);
+ // End the stream at the center of the visible input field.
+ const x2=sx(br.left+br.width/2),y2=sy(br.top+br.height/2);
+ const left=sx(br.left-4),right=sx(br.right+4),top=sy(br.top+br.height/2-10);
  svg.setAttribute("viewBox","0 0 "+Math.max(1,sr.width)+" "+Math.max(1,sr.height));
  const stream=$("slimeStream"),highlight=$("slimeHighlight");
- const curve="M "+x1+" "+y1+" C "+(x1-8)+" "+(y1+55)+" "+(x2+22)+" "+(y2-85)+" "+x2+" "+y2;
- const shine="M "+(x1-3)+" "+(y1+5)+" C "+(x1-5)+" "+(y1+60)+" "+(x2+13)+" "+(y2-83)+" "+(x2+2)+" "+(y2-2);
+ const curve="M "+x1+" "+y1+" C "+(x1-8)+" "+(y1+Math.max(35,(y2-y1)*.42))+" "+(x2+22)+" "+(y2-55)+" "+x2+" "+y2;
+ const shine="M "+(x1-3)+" "+(y1+5)+" C "+(x1-5)+" "+(y1+Math.max(40,(y2-y1)*.42))+" "+(x2+13)+" "+(y2-53)+" "+(x2+2)+" "+(y2-2);
  stream.setAttribute("d",curve);highlight.setAttribute("d",shine);
  const length=stream.getTotalLength(),shineLength=highlight.getTotalLength();
- stream.style.transition="none";highlight.style.transition="none";
- stream.style.strokeDasharray=length;stream.style.strokeDashoffset=length;
- highlight.style.strokeDasharray=shineLength;highlight.style.strokeDashoffset=shineLength;
- // The slime puddle is centered over the input field itself.
- $("slimePool").setAttribute("d","M "+left+" "+top+" Q "+(left+18)+" "+(top-8)+" "+(left+38)+" "+top+" H "+(right-38)+" Q "+(right-18)+" "+(top-8)+" "+right+" "+top+" L "+right+" "+(top+24)+" Q "+(right-14)+" "+(top+31)+" "+(right-23)+" "+(top+22)+" L "+(right-34)+" "+(top+14)+" H "+(left+34)+" L "+(left+23)+" "+(top+23)+" Q "+(left+12)+" "+(top+31)+" "+left+" "+(top+24)+"Z");
- const drips=$("slimeDrips");drips.setAttribute("transform","translate(0 "+(top+15)+")");
- const paths=drips.querySelectorAll("path");
- const positions=[left+5,(left+right)/2,right-5];
- paths.forEach((p,i)=>{const x=positions[i],dropY=i===1?48:38;p.setAttribute("d","M "+(x-6)+" 0 Q "+(x-11)+" "+(dropY*.55)+" "+(x-3)+" "+dropY+" Q "+x+" "+(dropY+12)+" "+(x+5)+" "+dropY+" Q "+(x+12)+" "+(dropY*.55)+" "+(x+6)+" 0Z");});
+ stream.style.strokeDasharray=length;highlight.style.strokeDasharray=shineLength;
  if(animate){
+  stream.style.transition="none";highlight.style.transition="none";
+  stream.style.strokeDashoffset=length;highlight.style.strokeDashoffset=shineLength;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(!droolActive)return;
    stream.style.transition="stroke-dashoffset 1.35s cubic-bezier(.2,.65,.35,1)";
    highlight.style.transition="stroke-dashoffset 1.35s cubic-bezier(.2,.65,.35,1)";
    stream.style.strokeDashoffset="0";highlight.style.strokeDashoffset="0";
   }));
+ }else if($("app").classList.contains("drool-landed")){
+  stream.style.strokeDashoffset="0";highlight.style.strokeDashoffset="0";
  }
+ // The puddle is vertically centered ON the text bar, not underneath it.
+ const h=20;
+ $("slimePool").setAttribute("d","M "+left+" "+top+" Q "+(left+18)+" "+(top-7)+" "+(left+38)+" "+top+" H "+(right-38)+" Q "+(right-18)+" "+(top-7)+" "+right+" "+top+" L "+right+" "+(top+h-5)+" Q "+(right-14)+" "+(top+h+3)+" "+(right-23)+" "+(top+h-4)+" L "+(right-34)+" "+(top+h-8)+" H "+(left+34)+" L "+(left+23)+" "+(top+h-4)+" Q "+(left+12)+" "+(top+h+3)+" "+left+" "+(top+h-5)+"Z");
+ const drips=$("slimeDrips");drips.setAttribute("transform","translate(0 "+(top+h-2)+")");
+ const paths=drips.querySelectorAll("path"),positions=[left+5,(left+right)/2,right-5];
+ paths.forEach((p,i)=>{const x=positions[i],dy=i===1?20:15;p.setAttribute("d","M "+(x-5)+" 0 Q "+(x-9)+" "+(dy*.55)+" "+(x-2)+" "+dy+" Q "+x+" "+(dy+7)+" "+(x+4)+" "+dy+" Q "+(x+10)+" "+(dy*.55)+" "+(x+5)+" 0Z");});
 }
 function triggerDrool(){
  if(droolActive)return;
@@ -457,7 +460,7 @@ document.addEventListener("click",e=>{if(!$("menu").contains(e.target)&&e.target
 const canvas=$("space"),ctx=canvas.getContext("2d");let stars=[];
 function resizeStars(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(150,Math.floor(innerWidth*innerHeight/6500))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.35+.25,a:Math.random()*.55+.2,p:Math.random()*Math.PI*2}));}
 function drawStars(t){ctx.clearRect(0,0,innerWidth,innerHeight);for(const s of stars){const alpha=s.a*(.65+.35*Math.sin(t*.001+s.p));ctx.fillStyle="rgba(207,255,185,"+alpha+")";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}requestAnimationFrame(drawStars);}
-addEventListener("resize",()=>{resizeStars();updateDroolGeometry();});addEventListener("scroll",updateDroolGeometry,true);resizeStars();requestAnimationFrame(drawStars);
+addEventListener("resize",()=>{resizeStars();updateDroolGeometry();});resizeStars();requestAnimationFrame(drawStars);
 addMessage("HIIII! I'm Me Ma Mo. I came from space, and I have absolutely no idea what is going on. Wanna chat? 👽","bot");
 </script>
 </body>
