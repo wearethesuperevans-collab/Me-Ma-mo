@@ -35,6 +35,12 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
 .alien svg{transition:transform .3s}
 .alien .brow,.alien .tear,.alien .moodMouth{opacity:0;transition:opacity .2s}
 .alien .moodMouth{fill:none;stroke:#06140c;stroke-width:5;stroke-linecap:round}
+.alien .droolMouth{opacity:0;fill:#06140c;stroke:#063b20;stroke-width:3;transform-box:fill-box;transform-origin:center}
+.alien.drooling-face .mouthNeutral,.alien.drooling-face .moodMouth{opacity:0}
+.alien.drooling-face .droolMouth{opacity:1;animation:greedyMouth .42s ease-in-out infinite alternate}
+.alien.drooling-face .eyeSpot{animation:snackEyes .65s ease-in-out infinite alternate}
+@keyframes greedyMouth{from{transform:scaleX(.8) scaleY(.8)}to{transform:scaleX(1.2) scaleY(1.35)}}
+@keyframes snackEyes{from{transform:translateY(0)}to{transform:translateY(3px)}}
 .alien .brow{fill:none;stroke:#075b35;stroke-width:7;stroke-linecap:round}
 .alien .tear{fill:#9ceaff;stroke:#d9f8ff;stroke-width:1.5}
 .alien.mood-sad .tear{opacity:1}
@@ -165,6 +171,7 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
     <path class="tear" d="M67 192 Q58 209 67 217 Q77 216 73 204Z"/>
     <path class="tear" d="M233 192 Q242 209 233 217 Q223 216 227 204Z"/>
     <ellipse class="mouthNeutral" cx="150" cy="224" rx="8" ry="3.8" fill="#06140c"/>
+    <ellipse class="droolMouth" cx="150" cy="224" rx="10" ry="8"/>
     <path class="moodMouth mouthSad" d="M132 229 Q150 211 168 229"/>
     <path class="moodMouth mouthHappy" d="M130 218 Q150 240 170 218"/>
     <path class="moodMouth mouthAngry" d="M135 229 L165 229"/>
@@ -194,6 +201,7 @@ function setAlienMood(mood){
  if(!head)return;
  const names={neutral:"CURIOUS",sad:"SAD",happy:"HAPPY",angry:"ANGRY",surprised:"SURPRISED",confused:"CONFUSED",excited:"EXCITED",sleepy:"SLEEPY"};
  head.className="alien mood-"+mood;
+ if(droolActive)head.classList.add("drooling-face");
  if(readout)readout.textContent=names[mood]||"CURIOUS";
 }
 function detectMood(text){
@@ -245,28 +253,29 @@ function updateDroolGeometry(animate=false){
  if(!droolActive)return;
  const svg=$("droolSvg"),head=$("alienHead"),bar=$("prompt");
  if(!svg||!head||!bar)return;
- const w=innerWidth,h=innerHeight,hr=head.getBoundingClientRect(),br=bar.getBoundingClientRect();
- // Mouth position follows the actual SVG mouth at y=224 in its 270-unit viewBox.
- const x1=hr.left+hr.width*.5,y1=hr.top+hr.height*(224/270);
- // The slime lands directly on the input's upper surface, not above or beside it.
- const x2=br.left+br.width*.5,y2=br.top+3;
- const left=br.left+2,right=br.right-2,top=br.top+2;
+ const w=innerWidth,h=innerHeight,br=bar.getBoundingClientRect();
+ // Measure the animated mouth itself so the stream begins at its real on-screen position.
+ const mouth=head.querySelector(".droolMouth");
+ const mr=mouth?mouth.getBoundingClientRect():head.getBoundingClientRect();
+ const x1=mr.left+mr.width*.5,y1=mr.top+mr.height*.9;
+ // End the stream in the middle of the input, making the slime visibly coat the bar.
+ const x2=br.left+br.width*.5,y2=br.top+br.height*.52;
+ const left=br.left-5,right=br.right+5,top=br.top+br.height*.28;
  svg.setAttribute("viewBox","0 0 "+w+" "+h);
  const stream=$("slimeStream"),highlight=$("slimeHighlight");
- const curve="M "+x1+" "+(y1+1)+" C "+(x1-8)+" "+(y1+55)+" "+(x2+22)+" "+(y2-85)+" "+x2+" "+y2;
+ const curve="M "+x1+" "+y1+" C "+(x1-8)+" "+(y1+55)+" "+(x2+22)+" "+(y2-85)+" "+x2+" "+y2;
  const shine="M "+(x1-3)+" "+(y1+5)+" C "+(x1-5)+" "+(y1+60)+" "+(x2+13)+" "+(y2-83)+" "+(x2+2)+" "+(y2-2);
  stream.setAttribute("d",curve);highlight.setAttribute("d",shine);
- const length=stream.getTotalLength();
+ const length=stream.getTotalLength(),shineLength=highlight.getTotalLength();
  stream.style.transition="none";highlight.style.transition="none";
  stream.style.strokeDasharray=length;stream.style.strokeDashoffset=length;
- const shineLength=highlight.getTotalLength();
  highlight.style.strokeDasharray=shineLength;highlight.style.strokeDashoffset=shineLength;
- // The puddle sits across the actual input field, with little drops falling off both ends.
- $("slimePool").setAttribute("d","M "+left+" "+top+" Q "+(left+18)+" "+(top-7)+" "+(left+35)+" "+top+" H "+(right-35)+" Q "+(right-18)+" "+(top-7)+" "+right+" "+top+" L "+right+" "+(top+12)+" Q "+(right-10)+" "+(top+20)+" "+(right-17)+" "+(top+34)+" Q "+(right-27)+" "+(top+48)+" "+(right-34)+" "+(top+30)+" L "+(right-40)+" "+(top+13)+" H "+(left+40)+" Q "+(left+30)+" "+(top+25)+" "+(left+23)+" "+(top+39)+" Q "+(left+13)+" "+(top+51)+" "+(left+6)+" "+(top+31)+" L "+left+" "+(top+12)+"Z");
- const drips=$("slimeDrips");drips.setAttribute("transform","translate(0 "+(top+8)+")");
+ // A broad puddle sits ON TOP OF the input, not underneath its lower edge.
+ $("slimePool").setAttribute("d","M "+left+" "+top+" Q "+(left+18)+" "+(top-8)+" "+(left+38)+" "+top+" H "+(right-38)+" Q "+(right-18)+" "+(top-8)+" "+right+" "+top+" L "+right+" "+(top+24)+" Q "+(right-14)+" "+(top+31)+" "+(right-23)+" "+(top+22)+" L "+(right-34)+" "+(top+14)+" H "+(left+34)+" L "+(left+23)+" "+(top+23)+" Q "+(left+12)+" "+(top+31)+" "+left+" "+(top+24)+"Z");
+ const drips=$("slimeDrips");drips.setAttribute("transform","translate(0 "+(top+20)+")");
  const paths=drips.querySelectorAll("path");
  const positions=[left+5,(left+right)/2,right-5];
- paths.forEach((p,i)=>{const x=positions[i],dropY=i===1?58:47;p.setAttribute("d","M "+(x-6)+" 0 Q "+(x-11)+" "+(dropY*.55)+" "+(x-3)+" "+dropY+" Q "+x+" "+(dropY+12)+" "+(x+5)+" "+dropY+" Q "+(x+12)+" "+(dropY*.55)+" "+(x+6)+" 0Z");});
+ paths.forEach((p,i)=>{const x=positions[i],dropY=i===1?48:38;p.setAttribute("d","M "+(x-6)+" 0 Q "+(x-11)+" "+(dropY*.55)+" "+(x-3)+" "+dropY+" Q "+x+" "+(dropY+12)+" "+(x+5)+" "+dropY+" Q "+(x+12)+" "+(dropY*.55)+" "+(x+6)+" 0Z");});
  if(animate){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    stream.style.transition="stroke-dashoffset 1.35s cubic-bezier(.2,.65,.35,1)";
@@ -278,6 +287,7 @@ function updateDroolGeometry(animate=false){
 function triggerDrool(){
  if(droolActive)return;
  droolActive=true;
+ $("alienHead").classList.add("drooling-face");
  $("app").classList.add("drooling");
  $("app").classList.remove("drool-landed");
  updateDroolGeometry(true);
@@ -286,6 +296,7 @@ function triggerDrool(){
 }
 function stopDrool(){
  droolActive=false;clearTimeout(droolLandTimer);
+ $("alienHead").classList.remove("drooling-face");
  $("app").classList.remove("drooling","drool-landed");
 }
 function mentionsForbiddenSnacks(text){
