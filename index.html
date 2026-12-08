@@ -108,7 +108,7 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
 </div>
 <main>
  <section class="hero">
-  <div class="readouts left"><b>SPECIES</b>SPACE GOBLIN<br>HOME: SOMEWHERE<br>MOOD: <span id="moodReadout">CURIOUS</span></div>
+  <div class="readouts left"><b>SPECIES</b>GLEEB GLAP<br>HOME: SOMEWHERE<br>MOOD: <span id="moodReadout">CURIOUS</span></div>
   <div class="readouts right"><b>BRAIN CELL</b>PROBABLY 3<br>VIBES: EXCELLENT<br>SNACK RADAR: ON</div>
   <div class="scanline"></div>
   <div class="alien mood-neutral" id="alienHead">
@@ -163,7 +163,7 @@ const $=id=>document.getElementById(id);
 const chat=$("chat"),promptBox=$("prompt"),send=$("send");
 const memory={name:"",facts:[],lastQuestion:"",lastAnswer:""};
 let busy=false;
-const jokes=["Why did I visit Earth? Your planet has snacks. I rest my case.","I tried to eat a moon once. Turns out it was a cheese wheel. Delicious mistake.","I asked a human what “brb” means. They said “be right back.” I waited three hours. Rude.","My favorite Earth food is pizza. It is a triangle. A delicious triangle."];
+const jokes=["Why did I visit Earth? Your planet has snacks. I rest my case.","I tried to eat a moon once. Turns out it was a cheese wheel. Delicious mistake.","I asked a gleebus what “brb” means. They said “be right back.” I waited three hours. Rude.","My favorite Earth food is pizza. It is a triangle. A delicious triangle."];
 function setAlienMood(mood){
  const head=$("alienHead"),readout=$("moodReadout");
  if(!head)return;
@@ -262,10 +262,10 @@ function conversational(q){
  const s=q.toLowerCase().trim().replace(/[.!?]+$/,"").replace(/\s+/g," ");
  const choose=list=>list[Math.floor(Math.random()*list.length)];
  if(/^(hi|hello|hey|hiya|heya|yo|sup|what'?s up|wassup|howdy|good morning|good afternoon|good evening)( there)?$/.test(s))
-  return choose(["HEYYYY! 👽 What are we getting into today?","Hiiii! I was just floating around doing alien stuff. What's up?","YOOOO! Welcome back to my tiny corner of the universe.","Greetings, Earth human! I come in peace. Mostly."]);
+  return choose(["HEYYYY! 👽 What are we getting into today?","Hiiii! I was just floating around doing alien stuff. What's up?","YOOOO! Welcome back to my tiny corner of the universe.","Greetings, Earth gleebus! I come in peace. Mostly."]);
  if(/^(bye|goodbye|see ya|see you|later|catch you later|gotta go|i have to go|im leaving|i'm leaving)$/.test(s))
   return choose(["Byeeee! Try not to miss my extremely large head. 👽","See ya later, space cadet! I'll be floating around.","Goodbye! May your snacks be plentiful and your Mondays short.","Later! Don't forget to wave at the moon for me."]);
- if(/^(good night|night|gn)$/.test(s))return "Good night! Sleep well, Earth human. I'll be here guarding the stars. 🌙";
+ if(/^(good night|night|gn)$/.test(s))return "Good night! Sleep well, Earth gleebus. I'll be here guarding the stars. 🌙";
  if(/^(good morning|morning)$/.test(s))return "GOOD MORNING! I have been awake for approximately 400 alien seconds. Let's go!";
  if(/^(how are you|how r u|you good|are you okay|how'?s it going)$/.test(s))return choose(["Pretty good! I found a space rock earlier. It was a potato. Still counts.","I'm doing great! My antennae are antennaeing.","Living the dream. Well, floating the dream. I don't have legs."]);
  if(/^(what are you doing|wyd|what you doing)$/.test(s))return choose(["Floating. Thinking. Forgetting why I entered this room.","Watching the stars. One of them winked. Suspicious.","Waiting for you to say something interesting. No pressure."]);
@@ -279,7 +279,7 @@ function conversational(q){
  if(/^(tell me a joke|joke|make me laugh)$/.test(s))return choose(jokes);
  if(/^(what time is it|time)$/.test(s))return "It's "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+" on your device.";
  if(/^(what day is it|what is the date|whats the date|what's the date|date)$/.test(s))return "Today is "+new Date().toLocaleDateString([],{weekday:"long",month:"long",day:"numeric",year:"numeric"})+".";
- if(/^(yes|yeah|yep|yup|sure|okay|ok)$/.test(s))return choose(["Okey dokey!","Excellent. My antennae approve.","Cool cool cool. Proceed, human."]);
+ if(/^(yes|yeah|yep|yup|sure|okay|ok)$/.test(s))return choose(["Okey dokey!","Excellent. My antennae approve.","Cool cool cool. Proceed, gleebus."]);
  if(/^(no|nope|nah)$/.test(s))return choose(["Fair enough!","Roger that. I shall not do the thing.","No problem. Your wish is my command-ish."]);
  if(/^(good|great|awesome|nice|cool|amazing)$/.test(s))return "Right?! I am extremely pleased with this development.";
  if(/^(bad|not good|terrible|awful)$/.test(s))return "Aw, that sounds rough. Want to tell me what happened? I'm listening.";
@@ -289,7 +289,7 @@ function contextualReply(q){
  const s=q.toLowerCase().replace(/[’]/g,"'").replace(/\s+/g," ").trim();
  const pick=a=>a[Math.floor(Math.random()*a.length)];
  const groups=[
-  [/\b(homework|school|class|teacher|quiz|test|exam|assignment|grade|studying|studied)\b/,["SCHOOL MISSION?! 📚 Deploying my three remaining brain cells. What subject are we dealing with?","Ah yes, Earth school. Where humans collect homework like rare Pokémon. How's it going?","Is the homework being difficult, or are you just telling me about your day?"]],
+  [/\b(homework|school|class|teacher|quiz|test|exam|assignment|grade|studying|studied)\b/,["SCHOOL MISSION?! 📚 Deploying my three remaining brain cells. What subject are we dealing with?","Ah yes, Earth school. Where gleebuses collect homework like rare Pokémon. How's it going?","Is the homework being difficult, or are you just telling me about your day?"]],
   [/\b(game|gaming|roblox|minecraft|fortnite|playstation|xbox|nintendo|level|boss fight|obby)\b/,["GAMING?! My antennae just turned into Wi-Fi routers. What are you playing?","Are you winning, or is the boss being disrespectful?","Ooo, gamer transmission received. Tell me what happened!"]],
   [/\b(dog|puppy|cat|kitten|pet|turtle|bird|hamster|fish)\b/,["PET UPDATE! 🐾 I require the latest tiny-friend news. What are they doing?","Animals are excellent. Much better at naps than my species. What's your pet up to?","Tell them I said *blorp*. That's hello in my language."]],
   [/\b(food|pizza|burger|fries|snack|hungry|ate|eating|breakfast|lunch|dinner|cookie|ice cream)\b/,["FOOD?! 🚨 Snack radar activated. What are we eating?","My stomach just made a UFO noise. That sounds delicious. Is it your favorite?","I once tried to eat a photograph of a sandwich. Very low nutritional value. Tell me more."]],
@@ -349,7 +349,7 @@ async function answer(original){
    "I have processed your transmission. The result is... BEEP. I forgot what I was doing. 👽",
    "Interesting! I am nodding very wisely. Nobody tell them I have no idea why. 🫡",
    "My antennae are doing the cha-cha. That is my way of saying: tell me more!",
-   "SPACE GOBLIN THOUGHT: that is a very Earth thing to say. I respect it.",
+   "GLEEB GLAP THOUGHT: that is a very Earth thing to say. I respect it.",
    "Hold on. A tiny alien is running around inside my head looking for the right response. 🏃",
    "I understood approximately 73% of that. The other 27% has escaped into orbit.",
    "That information has been delivered to the Department of Wiggly Thoughts. They are investigating."
