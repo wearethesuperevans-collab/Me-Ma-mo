@@ -75,7 +75,7 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
  <div class="cmd"><strong>forget my memories</strong> — Clear session memories</div>
  <div class="cmd"><strong>solve [math]</strong> — Calculate a math expression</div>
  <div class="cmd"><strong>simple</strong> — Add “simple” to a question for a shorter explanation</div>
- <div class="cmd"><strong>search [topic]</strong> — Look up a topic using Wikipedia</div>
+ <div class="cmd"><strong>search [topic]</strong> — Search the live web for a topic</div>
  <div class="cmd"><strong>joke</strong> — Request an alien-approved joke</div>
  <div class="footnote">NO VOICE OUTPUT MODULE INSTALLED</div>
 </div>
@@ -141,17 +141,41 @@ function simpleMath(q){
 }
 async function searchTopic(q){
  try{
-  const u="https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(q)+"&gsrnamespace=0&gsrlimit=5&prop=extracts&exintro=1&explaintext=1&format=json&origin=*";
-  const r=await fetch(u);if(!r.ok)return null;const d=await r.json();const pages=Object.values(d.query?.pages||{});if(!pages.length)return null;
-  pages.sort((a,b)=>(b.extract||"").length-(a.extract||"").length);const p=pages[0];const extract=(p.extract||"").replace(/\s+/g," ").trim();
-  if(!extract)return null;return p.title+"\n"+extract.slice(0,1300)+(extract.length>1300?"…":"")+"\nSource: https://en.wikipedia.org/wiki/"+encodeURIComponent(p.title.replace(/ /g,"_"));
- }catch(e){return null}
+  // Search live websites and gather several sources, rather than relying on one encyclopedia.
+  // Firecrawl keyless search is free to try, requires no account or API key, and has usage limits.
+  const r=await fetch("https://api.firecrawl.dev/v2/search",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({query:q,limit:5,sources:["web"],scrapeOptions:{formats:[{type:"markdown"}]}})
+  });
+  if(!r.ok)throw new Error("Web search unavailable ("+r.status+")");
+  const d=await r.json();
+  const items=d.data?.web||d.web||[];
+  if(!items.length)return null;
+  const results=items.slice(0,5).map((item,i)=>{
+   const title=item.title||"Web result "+(i+1);
+   const url=item.url||"";
+   const raw=item.markdown||item.content||item.description||item.snippet||item.summary||"";
+   const clean=String(raw).replace(/[#>*_`]/g,"").replace(/s+/g," ").trim();
+   return (i+1)+". "+title+"
+"+clean.slice(0,620)+(clean.length>620?"…":"")+"
+Source: "+url;
+  });
+  return "I searched the live web and found these sources:
+
+"+results.join("
+
+");
+ }catch(e){
+  console.warn("Me Ma Mo web search:",e);
+  return null;
+ }
 }
 function conversational(q){
  if(/^(hi|hello|hey|yo|good morning|good afternoon|good evening)( there)?[!. ]*$/i.test(q))return ["HEYYYY! 👽 What are we getting into today?","Hiiii! I was just floating around doing alien stuff. What’s up?","YOOOO. Tell me the Earth news. Is it still doing the weather thing?"][Math.floor(Math.random()*3)];
  if(/how are you|you good/i.test(q))return "Pretty good! I found a space rock earlier. It was a potato. Still counts.";
- if(/who are you|what are you/i.test(q))return "I am Me Ma Mo! Tiny alien. Big thoughts. Questionable dance moves. I can chat, explain stuff, solve math, remember things while we hang out, and look things up.";
- if(/what can you do/i.test(q))return "I can answer questions, help with school stuff, explain science, solve math, remember things for this session, tell jokes, and search the internet. Also, I am very good at being green.";
+ if(/who are you|what are you/i.test(q))return "I am Me Ma Mo! Tiny alien. Big thoughts. Questionable dance moves. I can chat, explain stuff, solve math, remember things while we hang out, and search the live web.";
+ if(/what can you do/i.test(q))return "I can answer questions, help with school stuff, explain science, solve math, remember things for this session, tell jokes, and search live websites. Also, I am very good at being green.";
  if(/thank(s| you)/i.test(q))return "No problemo! That's what this little space bean is here for. 👽";
  if(/what time/i.test(q))return "The local time on this device is "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+".";
  if(/what date|what day/i.test(q))return "Today is "+new Date().toLocaleDateString([],{weekday:"long",month:"long",day:"numeric",year:"numeric"})+".";
@@ -175,7 +199,7 @@ async function answer(original){
  const isQuestion=/[?]$/.test(q)||/^(what|why|how|when|where|who|which|explain|define|describe|tell me about|compare|summarize)\b/i.test(q);
  if(isQuestion||original.toLowerCase().startsWith("search ")){
   const result=await searchTopic(q);if(result)return short?result.slice(0,700):result;
-  return "Hmm, my tiny alien brain could not find that one. Try saying it a different way?";
+  return "My live web search is temporarily unavailable or has reached its free-use limit. Try again later, or ask me to rephrase the question.";
  }
  if(/^(ok|okay|cool|nice|wow|got it|understood)$/i.test(low))return "Okey dokey. I am here. Probably upside down, but here.";
  return "Wait, I think I understood that. Maybe. Try asking me a question, give me a topic to look up, or tell me what we are doing!";
