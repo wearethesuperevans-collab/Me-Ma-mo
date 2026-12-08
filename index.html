@@ -75,7 +75,7 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
 .message.user{background:rgba(230,255,224,.055);border:1px solid rgba(230,255,224,.1);border-right:2px solid #d9f9ce;color:#fff}
 .label{display:block;font:8px ui-monospace,monospace;letter-spacing:2px;color:#91bc80;margin-bottom:5px}
 .user .label{color:#c4d9bd}
-.droolFX{position:fixed;inset:0;width:100vw;height:100vh;z-index:4;pointer-events:none;opacity:0;overflow:visible;filter:drop-shadow(0 0 9px rgba(157,255,94,.7));transition:opacity .18s}
+.droolFX{position:absolute;inset:0;width:100vw;height:100vh;z-index:4;pointer-events:none;opacity:0;overflow:visible;filter:drop-shadow(0 0 9px rgba(157,255,94,.7));transition:opacity .18s}
 .droolFX svg{width:100%;height:100%;overflow:visible}
 .droolFX .slimeStream{fill:none;stroke:#b9ff72;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.35s cubic-bezier(.2,.65,.35,1)}
 .droolFX .slimeHighlight{fill:none;stroke:#e7ffbd;stroke-width:3;stroke-linecap:round;opacity:.82;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.35s cubic-bezier(.2,.65,.35,1)}
@@ -259,8 +259,8 @@ function updateDroolGeometry(animate=false){
  const mr=mouth?mouth.getBoundingClientRect():head.getBoundingClientRect();
  const x1=mr.left+mr.width*.5,y1=mr.top+mr.height*.9;
  // End the stream in the middle of the input, making the slime visibly coat the bar.
- const x2=br.left+br.width*.5,y2=br.top+br.height*.52;
- const left=br.left-5,right=br.right+5,top=br.top+br.height*.28;
+ const x2=br.left+br.width*.5,y2=br.top+br.height*.16;
+ const left=br.left-5,right=br.right+5,top=br.top+br.height*.04;
  svg.setAttribute("viewBox","0 0 "+w+" "+h);
  const stream=$("slimeStream"),highlight=$("slimeHighlight");
  const curve="M "+x1+" "+y1+" C "+(x1-8)+" "+(y1+55)+" "+(x2+22)+" "+(y2-85)+" "+x2+" "+y2;
