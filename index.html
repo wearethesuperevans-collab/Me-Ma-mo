@@ -30,7 +30,34 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
 .scanline{position:absolute;left:10%;right:10%;height:1px;top:50%;background:linear-gradient(90deg,transparent,rgba(156,255,101,.32),transparent);filter:drop-shadow(0 0 5px var(--green))}
 .alien{position:relative;width:220px;height:220px;z-index:2;filter:drop-shadow(0 0 20px rgba(116,255,82,.22));animation:float 5s ease-in-out infinite}
 .alien svg{width:100%;height:100%;overflow:visible}
-.alienGlow{position:absolute;inset:25% 10% 4%;border-radius:50%;background:rgba(111,255,73,.12);filter:blur(28px);z-index:-1}
+.alienGlow{position:absolute;inset:25% 10% 4%;border-radius:50%;background:rgba(111,255,73,.12);filter:blur(28px);z-index:-1;transition:background .3s,filter .3s}
+.alien{transition:filter .3s}
+.alien svg{transition:transform .3s}
+.alien .brow,.alien .tear,.alien .moodMouth{opacity:0;transition:opacity .2s}
+.alien .moodMouth{fill:none;stroke:#06140c;stroke-width:5;stroke-linecap:round}
+.alien .brow{fill:none;stroke:#075b35;stroke-width:7;stroke-linecap:round}
+.alien .tear{fill:#9ceaff;stroke:#d9f8ff;stroke-width:1.5}
+.alien.mood-sad .tear{opacity:1}
+.alien.mood-sad .brow{opacity:1}
+.alien.mood-sad .brow.left{d:path("M65 119 Q83 105 105 121")}
+.alien.mood-sad .brow.right{d:path("M195 121 Q217 105 235 119")}
+.alien.mood-sad .mouthNeutral,.alien.mood-happy .mouthNeutral,.alien.mood-angry .mouthNeutral,.alien.mood-surprised .mouthNeutral{opacity:0}
+.alien.mood-sad .mouthSad,.alien.mood-happy .mouthHappy,.alien.mood-angry .mouthAngry,.alien.mood-surprised .mouthSurprised{opacity:1}
+.alien.mood-happy .mouthHappy{stroke-width:5}
+.alien.mood-angry .brow{opacity:1;stroke:#16401e}
+.alien.mood-angry .brow.left{d:path("M64 119 Q83 133 105 126")}
+.alien.mood-angry .brow.right{d:path("M195 126 Q217 133 236 119")}
+.alien.mood-surprised .mouthSurprised{fill:#06140c;stroke:none}
+.alien.mood-surprised .alienGlow{background:rgba(190,255,100,.28);filter:blur(36px)}
+.alien.mood-happy .alienGlow{background:rgba(111,255,73,.25);filter:blur(36px)}
+.alien.mood-sad{filter:drop-shadow(0 0 16px rgba(90,160,255,.25))}
+.alien.mood-angry{filter:drop-shadow(0 0 22px rgba(255,75,65,.4))}
+.alien.mood-angry .alienGlow{background:rgba(255,65,45,.2)}
+.alien.mood-confused svg{transform:rotate(-5deg)}
+.alien.mood-excited{animation:excited  .55s ease-in-out infinite alternate}
+.alien.mood-sleepy .eyeSpot{opacity:.25}
+.alien.mood-sleepy .alienGlow{opacity:.45}
+@keyframes excited{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-9px) rotate(2deg)}}
 .heroLabel{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:9px ui-monospace,monospace;letter-spacing:3px;color:#89b97a}
 .heroLabel span{color:var(--green)}
 .readouts{position:absolute;top:50%;transform:translateY(-50%);font:8px/1.9 ui-monospace,monospace;letter-spacing:1px;color:#62805c;z-index:2}
@@ -81,10 +108,10 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
 </div>
 <main>
  <section class="hero">
-  <div class="readouts left"><b>SPECIES</b>SPACE GOBLIN<br>HOME: SOMEWHERE<br>MOOD: SNACKISH</div>
+  <div class="readouts left"><b>SPECIES</b>SPACE GOBLIN<br>HOME: SOMEWHERE<br>MOOD: <span id="moodReadout">CURIOUS</span></div>
   <div class="readouts right"><b>BRAIN CELL</b>PROBABLY 3<br>VIBES: EXCELLENT<br>SNACK RADAR: ON</div>
   <div class="scanline"></div>
-  <div class="alien">
+  <div class="alien mood-neutral" id="alienHead">
    <div class="alienGlow"></div>
    <svg viewBox="0 0 300 270" role="img" aria-label="IKEA AFTONSPARV-inspired green plush alien head with antennae, black eyes with white spots, and a tiny mouth">
     <defs>
@@ -103,12 +130,20 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
     <!-- oversized, wide plush head -->
     <path d="M150 70 C91 70 42 94 34 147 C27 203 73 246 150 249 C227 246 273 203 266 147 C258 94 209 70 150 70Z" fill="url(#plushGreen)" stroke="#087b45" stroke-width="3" filter="url(#softPlush)"/>
     <!-- black embroidered eye patches with two pale spots each -->
-    <path d="M90 117 C68 119 57 145 59 177 C61 204 75 222 91 216 C110 207 119 178 113 148 C109 128 101 116 90 117Z" fill="#080b0b"/>
-    <path d="M210 117 C232 119 243 145 241 177 C239 204 225 222 209 216 C190 207 181 178 187 148 C191 128 199 116 210 117Z" fill="#080b0b"/>
-    <circle cx="87" cy="157" r="10" fill="#f0f0e8"/><circle cx="94" cy="190" r="5.5" fill="#f0f0e8"/>
-    <circle cx="213" cy="157" r="10" fill="#f0f0e8"/><circle cx="206" cy="190" r="5.5" fill="#f0f0e8"/>
+    <path class="eyePatch" d="M90 117 C68 119 57 145 59 177 C61 204 75 222 91 216 C110 207 119 178 113 148 C109 128 101 116 90 117Z" fill="#080b0b"/>
+    <path class="eyePatch" d="M210 117 C232 119 243 145 241 177 C239 204 225 222 209 216 C190 207 181 178 187 148 C191 128 199 116 210 117Z" fill="#080b0b"/>
+    <circle class="eyeSpot" cx="87" cy="157" r="10" fill="#f0f0e8"/><circle class="eyeSpot" cx="94" cy="190" r="5.5" fill="#f0f0e8"/>
+    <circle class="eyeSpot" cx="213" cy="157" r="10" fill="#f0f0e8"/><circle class="eyeSpot" cx="206" cy="190" r="5.5" fill="#f0f0e8"/>
     <!-- tiny simple stitched mouth -->
-    <ellipse cx="150" cy="224" rx="8" ry="3.8" fill="#06140c"/>
+    <path class="brow left" d="M65 119 Q83 105 105 121"/>
+    <path class="brow right" d="M195 121 Q217 105 235 119"/>
+    <path class="tear" d="M67 192 Q58 209 67 217 Q77 216 73 204Z"/>
+    <path class="tear" d="M233 192 Q242 209 233 217 Q223 216 227 204Z"/>
+    <ellipse class="mouthNeutral" cx="150" cy="224" rx="8" ry="3.8" fill="#06140c"/>
+    <path class="moodMouth mouthSad" d="M132 229 Q150 211 168 229"/>
+    <path class="moodMouth mouthHappy" d="M130 218 Q150 240 170 218"/>
+    <path class="moodMouth mouthAngry" d="M135 229 L165 229"/>
+    <ellipse class="moodMouth mouthSurprised" cx="150" cy="224" rx="7" ry="10"/>
     <!-- little pale embroidered marks on the hands -->
     <ellipse cx="19" cy="291" rx="4" ry="7" fill="#d8e8d4" transform="rotate(-35 19 291)"/>
     <ellipse cx="281" cy="291" rx="4" ry="7" fill="#d8e8d4" transform="rotate(35 281 291)"/>
@@ -129,6 +164,29 @@ const chat=$("chat"),promptBox=$("prompt"),send=$("send");
 const memory={name:"",facts:[],lastQuestion:"",lastAnswer:""};
 let busy=false;
 const jokes=["Why did I visit Earth? Your planet has snacks. I rest my case.","I tried to eat a moon once. Turns out it was a cheese wheel. Delicious mistake.","I asked a human what “brb” means. They said “be right back.” I waited three hours. Rude.","My favorite Earth food is pizza. It is a triangle. A delicious triangle."];
+function setAlienMood(mood){
+ const head=$("alienHead"),readout=$("moodReadout");
+ if(!head)return;
+ const names={neutral:"CURIOUS",sad:"SAD",happy:"HAPPY",angry:"ANGRY",surprised:"SURPRISED",confused:"CONFUSED",excited:"EXCITED",sleepy:"SLEEPY"};
+ head.className="alien mood-"+mood;
+ if(readout)readout.textContent=names[mood]||"CURIOUS";
+}
+function detectMood(text){
+ const s=text.toLowerCase();
+ // Insults aimed at Me Ma Mo trigger a sad expression.
+ if(/\\b(you|u|me ma mo|alien|stupid|dumb|ugly|idiot|shut up|hate you|you suck|worthless)\\b/.test(s) &&
+    /\\b(you are|you're|ur|you|u|me ma mo|alien|stupid|dumb|ugly|idiot|shut up|hate you|you suck|worthless)\\b/.test(s) &&
+    /\\b(stupid|dumb|ugly|idiot|shut up|hate|suck|worthless|annoying|loser|bad bot)\\b/.test(s)) return "sad";
+ if(/\\b(love you|you're awesome|you are awesome|good job|well done|you're cool|you are cool|thanks|thank you|you're funny|you are funny)\\b/.test(s))return "happy";
+ if(/\\b(awesome|amazing|can't wait|so excited|lets go|let's go|yay|woohoo)\\b/.test(s))return "excited";
+ if(/\\b(what\?\?|seriously\?|no way|for real\?|whoa|wow|omg|oh my gosh)\\b/.test(s))return "surprised";
+ if(/\\b(angry|mad|furious|annoyed)\\b/.test(s))return "angry";
+ if(/\\b(confused|what do you mean|huh|i don't get it|dont get it)\\b/.test(s))return "confused";
+ if(/\\b(tired|sleepy|going to bed|good night)\\b/.test(s))return "sleepy";
+ if(/\\b(sad|upset|lonely|bad day|feeling down|hurt)\\b/.test(s))return "sad";
+ if(/\\b(hi|hello|hey|good morning)\\b/.test(s))return "happy";
+ return "neutral";
+}
 function addMessage(text,who="bot"){
  const el=document.createElement("div");el.className="message "+(who==="user"?"user":"bot");
  const label=document.createElement("span");label.className="label";label.textContent=who==="user"?"YOU":"ME MA MO";
@@ -238,7 +296,7 @@ async function answer(original){
 }
 async function sendMessage(){
  if(busy)return;const q=promptBox.value.trim();if(!q)return;busy=true;send.disabled=true;promptBox.value="";addMessage(q,"user");memory.lastQuestion=q;
- try{const a=await answer(q);memory.lastAnswer=a;addMessage(a,"bot");}
+ try{setAlienMood(detectMood(q));const a=await answer(q);memory.lastAnswer=a;addMessage(a,"bot");}
  catch(e){console.error(e);addMessage("My knowledge link had a temporary interruption. Please try that again.");}
  finally{busy=false;send.disabled=false;promptBox.focus();}
 }
