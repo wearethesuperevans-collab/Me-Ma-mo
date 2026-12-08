@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#030704">
-<title>ME MA MO — Alien Intelligence</title>
+<title>BEEBUS — Alien Intelligence</title>
 <style>
 :root{--green:#9cff65;--mint:#c8ff9e;--dim:#73956a;--line:rgba(156,255,101,.22);--panel:rgba(8,18,9,.88)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -110,7 +110,7 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
 <canvas id="space"></canvas>
 <div id="app">
 <header class="topbar">
- <div class="brand"><div class="brandMark">✦</div><div><div class="brandName">ME MA MO</div><div class="brandSub">EXTRATERRESTRIAL INTELLIGENCE</div></div></div>
+ <div class="brand"><div class="brandMark">✦</div><div><div class="brandName">BEEBUS</div><div class="brandSub">EXTRATERRESTRIAL INTELLIGENCE</div></div></div>
  <div class="right"><div class="status"><i></i><span id="statusText">ALIEN SYSTEM ONLINE</span></div><button class="iconBtn" id="menuBtn" aria-label="Commands">☰</button></div>
 </header>
   <div class="droolFX" id="droolFX" aria-hidden="true">
@@ -133,7 +133,7 @@ main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction
  <div class="cmd"><strong>forget my memories</strong> — Clear session memories</div>
  <div class="cmd"><strong>solve [math]</strong> — Calculate a math expression</div>
  <div class="cmd"><strong>simple</strong> — Add “simple” to a question for a shorter explanation</div>
- <div class="cmd"><strong>search [topic]</strong> — Search the live web for a topic</div>
+ 
  <div class="cmd"><strong>joke</strong> — Request an alien-approved joke</div>
  <div class="footnote">NO VOICE OUTPUT MODULE INSTALLED</div>
 </div>
@@ -310,7 +310,7 @@ function mentionsForbiddenSnacks(text){
 }
 function addMessage(text,who="bot"){
  const el=document.createElement("div");el.className="message "+(who==="user"?"user":"bot");
- const label=document.createElement("span");label.className="label";label.textContent=who==="user"?"YOU":"ME MA MO";
+ const label=document.createElement("span");label.className="label";label.textContent=who==="user"?"YOU":"BEEBUS";
  const body=document.createElement("div");body.textContent=text;el.append(label,body);chat.append(el);chat.scrollTop=chat.scrollHeight;
 }
 function simpleMath(q){
@@ -345,7 +345,7 @@ async function searchTopic(q){
    const cleaned=raw.replace(/https?:\/\/www\.google\.com\/[^\s]+/g,"").slice(0,1700);
    return cleaned.trim()||null;
   }
-  return "I searched the live web. Here are some results to explore:\n\n"+found.map((item,i)=>(i+1)+". "+item.title+"\n"+item.snippet+"\nSource: "+item.url).join("\n\n");
+  return "I found a few things that might help:\n\n"+found.map((item,i)=>(i+1)+". "+item.title+"\n"+item.snippet+"\nSource: "+item.url).join("\n\n");
  }catch(error){
   console.warn("Me Ma Mo search error:",error);
   return null;
@@ -362,8 +362,8 @@ function conversational(q){
  if(/^(good morning|morning)$/.test(s))return "GOOD MORNING! I have been awake for approximately 400 alien seconds. Let's go!";
  if(/^(how are you|how r u|you good|are you okay|how'?s it going)$/.test(s))return choose(["Pretty good! I found a space rock earlier. It was a potato. Still counts.","I'm doing great! My antennae are antennaeing.","Living the dream. Well, floating the dream. I don't have legs."]);
  if(/^(what are you doing|wyd|what you doing)$/.test(s))return choose(["Floating. Thinking. Forgetting why I entered this room.","Watching the stars. One of them winked. Suspicious.","Waiting for you to say something interesting. No pressure."]);
- if(/^(who are you|what are you|what is your name|whats your name|what's your name)$/.test(s))return "I'm Me Ma Mo! Your friendly neighborhood space bean. Big head, tiny mouth, enormous curiosity. 👽";
- if(/^(what can you do|help|commands)$/.test(s))return "I can chat, answer questions, help explain school topics, do basic math, remember facts during this session, tell jokes, and search the web when a question needs outside information.";
+ if(/^(who are you|what are you|what is your name|whats your name|what's your name)$/.test(s))return "I'm Beebus! Your friendly neighborhood space bean. Big head, tiny mouth, enormous curiosity. 👽";
+ if(/\b(?:space ?ship|spaceship|ufo|your ship|ship)\b/.test(s))return choose(["MY SPACESHIP?! 🚀 It's a shiny little saucer called the Blorp-mobile. The steering wheel is a waffle and the horn goes *pew pew*.","Oh, my ship! It's parked behind a very suspicious moon. It has 3 engines, 2 cup holders, and one tiny dent from a space pigeon.","The Beebus Blorp Cruiser! Fast, green, and powered by cosmic giggles. Sometimes it makes toast instead of taking off."]);\n if(/^(what can you do|help|commands)$/.test(s))return "I can chat, answer questions, help explain school topics, do basic math, remember facts during this session, and tell jokes. I have many talents. Most are snack-related.";
  if(/^(thank you|thanks|thx|ty|thank u)$/.test(s))return choose(["No problemo! That's what this little space bean is here for. 👽","Anytime! I accept payment in moon rocks.","You're welcome! I shall add this kindness to my imaginary scrapbook."]);
  if(/^(sorry|my bad|oops|i apologize)$/.test(s))return "You're all good! No worries. My brain has mistaken a toaster for a spaceship before.";
  if(/^(lol|lmao|haha|hahaha|😂+|😭+)$/.test(s))return choose(["I knew I was funny. My planet voted me funniest floating head.","Hehehe. Earth humor is growing on me.","Glad someone appreciates my highly advanced comedy circuits."]);
@@ -418,7 +418,7 @@ async function answer(original){
  const eq=simpleMath(q);if(eq!==null)return "I did the number magic! The answer is "+eq+".";
  if(/^(search|look up|google|find online)\s+/i.test(q)){
   const topic=q.replace(/^(search|look up|google|find online)\s+/i,"").trim();
-  const result=await searchTopic(topic);return result||"Uh-oh. My web portal just tripped over a space pebble. 🪨 The search didn't load, so I won't pretend I found anything. Try that search again in a moment!";
+  const result=await searchTopic(topic);return result||"Uh-oh. My information portal just tripped over a space pebble. 🪨 I couldn't load that information, so I won't make anything up. Try again in a moment!";
  }
  // Small talk and common everyday phrases should never trigger a web search.
  if(/^(i am |i'm |im )(happy|sad|tired|hungry|scared|excited|bored|confused|angry|upset)/i.test(low))
@@ -432,7 +432,7 @@ async function answer(original){
  if(!casualHow&&(asksForFresh||factualQuestion||isQuestion)){
   const result=await searchTopic(q);
   if(result)return short?result.slice(0,900):result;
-  return "BLORP. My web portal just made a sad trombone noise. 🎺 I couldn't load the search, and I refuse to invent Earth facts. Try again in a moment!";
+  return "BLORP. My information portal just made a sad trombone noise. 🎺 I couldn't find a reliable answer, and I refuse to invent Earth facts. Try again in a moment!";
  }
  if(/^(ok|okay|cool|nice|wow|got it|understood)$/i.test(low))return "Okey dokey. I'm here. Probably upside down, but here.";
  // Choose a goofy response that matches the subject of the message.
@@ -459,19 +459,19 @@ async function sendMessage(){
   stopDrool();tacoNoCount=1;
   specialReply="NO TACO?! 😭";
   specialMood="surprised";
- }else if(isPlainNo&&tacoNoCount===1){
+ }else if(!specialReply&&isPlainNo&&tacoNoCount===1){
   tacoNoCount=0;
   specialReply="Awwww... 😢";
   specialMood="sad";
- }else if(/^no taco[.!?]*$/i.test(q)){
+ }else if(!specialReply&&/^no taco[.!?]*$/i.test(q)){
   stopDrool();tacoNoCount=0;
- }else if(mentionsForbiddenSnacks(q)){
+ }else if(!specialReply&&mentionsForbiddenSnacks(q)){
   tacoNoCount=0;triggerDrool();
- }else if(!isPlainNo){
+ }else if(!specialReply&&!isPlainNo){
   tacoNoCount=0;
  }
  try{
-  setAlienMood(specialMood||detectMood(q));
+  setAlienMood(specialMood||(saidBeebusName?"happy":detectMood(q)));
   const a=specialReply||await answer(q);
   memory.lastAnswer=a;addMessage(a,"bot");
  }catch(e){
@@ -488,7 +488,7 @@ const canvas=$("space"),ctx=canvas.getContext("2d");let stars=[];
 function resizeStars(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(150,Math.floor(innerWidth*innerHeight/6500))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.35+.25,a:Math.random()*.55+.2,p:Math.random()*Math.PI*2}));}
 function drawStars(t){ctx.clearRect(0,0,innerWidth,innerHeight);for(const s of stars){const alpha=s.a*(.65+.35*Math.sin(t*.001+s.p));ctx.fillStyle="rgba(207,255,185,"+alpha+")";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}requestAnimationFrame(drawStars);}
 addEventListener("resize",()=>{resizeStars();updateDroolGeometry();});resizeStars();requestAnimationFrame(drawStars);
-addMessage("HIIII! I'm Me Ma Mo. I came from space, and I have absolutely no idea what is going on. Wanna chat? 👽","bot");
+addMessage("HIIII! I'm Beebus. I came from space, and I have absolutely no idea what is going on. Wanna chat? 👽","bot");
 </script>
 </body>
 </html>
