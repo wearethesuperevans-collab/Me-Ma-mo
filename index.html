@@ -285,6 +285,28 @@ function conversational(q){
  if(/^(bad|not good|terrible|awful)$/.test(s))return "Aw, that sounds rough. Want to tell me what happened? I'm listening.";
  return null;
 }
+function contextualReply(q){
+ const s=q.toLowerCase().replace(/[’]/g,"'").replace(/\s+/g," ").trim();
+ const pick=a=>a[Math.floor(Math.random()*a.length)];
+ const groups=[
+  [/\b(homework|school|class|teacher|quiz|test|exam|assignment|grade|studying|studied)\b/,["SCHOOL MISSION?! 📚 Deploying my three remaining brain cells. What subject are we dealing with?","Ah yes, Earth school. Where humans collect homework like rare Pokémon. How's it going?","Is the homework being difficult, or are you just telling me about your day?"]],
+  [/\b(game|gaming|roblox|minecraft|fortnite|playstation|xbox|nintendo|level|boss fight|obby)\b/,["GAMING?! My antennae just turned into Wi-Fi routers. What are you playing?","Are you winning, or is the boss being disrespectful?","Ooo, gamer transmission received. Tell me what happened!"]],
+  [/\b(dog|puppy|cat|kitten|pet|turtle|bird|hamster|fish)\b/,["PET UPDATE! 🐾 I require the latest tiny-friend news. What are they doing?","Animals are excellent. Much better at naps than my species. What's your pet up to?","Tell them I said *blorp*. That's hello in my language."]],
+  [/\b(food|pizza|burger|fries|snack|hungry|ate|eating|breakfast|lunch|dinner|cookie|ice cream)\b/,["FOOD?! 🚨 Snack radar activated. What are we eating?","My stomach just made a UFO noise. That sounds delicious. Is it your favorite?","I once tried to eat a photograph of a sandwich. Very low nutritional value. Tell me more."]],
+  [/\b(friend|friends|best friend|bro|sister|brother|mom|mum|dad|family|cousin)\b/,["Ooo, social-life lore! What happened with them?","Is this a funny story or a serious one? My antennae are ready either way.","I'm listening. Should I prepare my happy antennae or my concerned antennae?"]],
+  [/\b(mad|angry|annoyed|frustrated|upset|stressed|worried|sad|lonely|nervous|scared|bad day|rough day)\b/,["Aw, that sounds like a lot. Want to tell me what happened? I'll listen without launching unsolicited space advice.","My silliness meter is going quiet because this sounds important. What's going on?","I'm here to listen, one tiny alien thought at a time."]],
+  [/\b(happy|excited|awesome|amazing|won|passed|finished|made it|got it|new record|proud)\b/,["WOOOO! 🎉 Initiating the celebratory antenna wiggle! What happened?!","That's a win! Alien law requires a tiny victory dance. Tell me everything.","GOOD NEWS DETECTED. My head has become 12% more spherical from excitement. What's the story?"]],
+  [/\b(bored|nothing to do|nothing happening)\b/,["Boredom alert! I can offer a riddle, a ridiculous challenge, or a suspiciously specific space fact.","Would you rather fight one moon-sized duck or 100 duck-sized moons? Choose wisely.","I have 3 brain cells and 2 of them are free. Want a joke, a game, or a weird question?"]],
+  [/\b(movie|show|series|episode|anime|film|watching)\b/,["SCREEN TIME! What are you watching? I promise not to spoil it. My species has terrible spoiler etiquette.","Ooo, entertainment transmission. Is it actually good, or are you hate-watching it?"]],
+  [/\b(music|song|singing|band|album)\b/,["MUSIC?! My antennae are picking up the beat. What's playing?","I tried dancing once. Scientists are still studying the footage. What song do you like?"]]
+ ];
+ for(const [pattern,replies] of groups)if(pattern.test(s))return pick(replies);
+ if(/^(i|i'm|im)\s+/.test(s))return pick(["OHHH, okay, I'm following! And then what happened?","Let me put on my imaginary listening goggles. Tell me a little more!","That's entered into my extremely unofficial alien report. What's the next detail?"]);
+ if(/^my\s+/.test(s))return pick(["Your what?! My curiosity has achieved orbit. Tell me more!","Ooo, personal lore! What happened with it?","I'm listening with both eyes. Which is impressive because they're enormous."]);
+ if(/^(you|u)\s+/.test(s))return pick(["ME?! 👽 My imaginary ears are wide open. Go on!","A message about ME? This is my favorite kind of space-mail. What do you mean?"]);
+ if(/^(we|they|he|she|it)\s+/.test(s))return pick(["Ooo, plot development! What happened next?","I need the next chapter of this Earth drama. Continue!","My imaginary detective hat is on. Tell me more."]);
+ return null;
+}
 async function answer(original){
  let q=original.trim(),low=q.toLowerCase();
  const short=/\bsimple\s*[.!?]*$/i.test(low);
@@ -320,13 +342,9 @@ async function answer(original){
   return "I couldn't reach my web-search connection just now. I don't want to make up an answer. Try again in a moment!";
  }
  if(/^(ok|okay|cool|nice|wow|got it|understood)$/i.test(low))return "Okey dokey. I'm here. Probably upside down, but here.";
- // Respond to ordinary statements instead of sending every unfamiliar phrase to the fallback.
- if(!/[?]$/.test(q)){
-  if(/^(i|im|i'm)\\s+/i.test(q))return "Ohhh, okay! Tell me more — what happened?";
-  if(/^my\\s+/i.test(q))return "Wait, really? Tell me more about that!";
-  if(/^(you|u)\\s+/i.test(q))return "Is that what you think? 👽 Go on, I'm listening.";
-  if(/^(we|they|he|she|it)\\s+/i.test(q))return "Ooo, interesting. What happened next?";
-  return "I hear you! Give me a little more context so I can follow along.";
+ // Choose a goofy response that matches the subject of the message.
+  const contextual=contextualReply(q);if(contextual)return contextual;
+  return "I hear you! My antennae are tuned in. Give me one more detail so I can understand the Earth situation. 👽";
  }
  return "I didn't quite catch that. Try saying it another way, or give me a little more detail. I'm listening! 👽";
 }
