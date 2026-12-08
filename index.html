@@ -456,8 +456,8 @@ async function sendMessage(){
  addMessage(q,"user");memory.lastQuestion=q;
  const isPlainNo=/^no[.!?]*$/i.test(q);
  let specialReply=null,specialMood=null;
- const saidBeebusName=/\bbeebus\b/i.test(q);
- if(saidBeebusName){specialMood="happy";if(/^beebus[.!?]*$/i.test(q))specialReply="YOU SAID MY NAME!! 😄💚 I LOVE WHEN YOU SAY BEEBUS!";}
+ const saidBeebusName=/\b(?:beebus|beeb)\b/i.test(q);
+ if(saidBeebusName){specialMood="happy";if(/^beeb[us]*[.!?]*$/i.test(q))specialReply="YOU SAID MY NAME!! 😄💚 BEEBUS... OR BEEB! I LOVE BOTH!";}
  if(!specialReply&&isPlainNo&&droolActive){
   stopDrool();tacoNoCount=1;
   specialReply="NO TACO?! 😭";
