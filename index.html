@@ -226,6 +226,8 @@ function detectMood(text){
  const aimedInsult=/(?:\b(?:you|you're|you are|your|me ma mo|this bot|this alien|stupid bot|dumb bot|useless bot)\b\s+(?:(?:are|r|so|really|very|just|such a|the)\s+)?(?:a\s+|an\s+)?(?:stupid|dumb|idiot|idiotic|moron|moronic|ugly|annoying|useless|trash|garbage|pathetic|worthless|loser|boring|cringe|weird|gross|disgusting|awful|terrible|bad|fake|broken|slow|clueless|hopeless|rubbish|lame|creepy|mean|horrible|clown|fool|jerk|failure|the worst)\b|\b(?:you|you're|you are|your|u)\s+(?:totally\s+)?(?:suck|suck at this|suck at everything|are trash|are garbage|are the worst|ain't smart|are dumb)\b|\b(?:shut up|nobody likes you|no one likes you|i hate you|go away)\b)/i.test(s)
 ;
  if(aimedInsult)return "sad";
+ // Hearing either his full name or nickname makes Beebus happy.
+ if(/\b(?:beebus|beeb)\b/i.test(s))return "happy";
  // Ignore explicitly negated emotion words so "I'm not sad" doesn't trigger SAD.
  const moodText=s.replace(/\b(?:not|never|no longer|isn't|aren't|wasn't|don't|doesn't|didn't)\s+(?:really\s+)?(?:sad|angry|mad|happy|excited|confused|surprised|sleepy|tired|worried|nervous|scared|upset)\b/g," ");
  const moods=[
@@ -354,6 +356,8 @@ async function searchTopic(q){
 function conversational(q){
  const s=q.toLowerCase().trim().replace(/[.!?]+$/,"").replace(/\s+/g," ");
  const choose=list=>list[Math.floor(Math.random()*list.length)];
+ if(/^(?:hi|hello|hey|hiya|heya|yo)\s+(?:beebus|beeb)$/.test(s))return choose(["YOU CALLED?! 😄💚 Beeb reporting for duty!","HEYYYY! You said Beeb! My antennae are doing happy wiggles!","BEEBUS ONLINE! Wait—did you call me Beeb? I LOVE that nickname!"]);
+ if(/^(?:beebus|beeb)$/.test(s))return choose(["YEAH?! 😄💚 Beeb is listening!","You called me Beeb! That makes my whole giant head happy!","BEEB REPORTING FOR DUTY! What do you need?"]);
  if(/^(hi|hello|hey|hiya|heya|yo|sup|what'?s up|wassup|howdy|good morning|good afternoon|good evening)( there)?$/.test(s))
   return choose(["HEYYYY! 👽 What are we getting into today?","Hiiii! I was just floating around doing alien stuff. What's up?","YOOOO! Welcome back to my tiny corner of the universe.","Greetings, Earth gleebus! I come in peace. Mostly."]);
  if(/^(bye|goodbye|see ya|see you|later|catch you later|gotta go|i have to go|im leaving|i'm leaving)$/.test(s))
